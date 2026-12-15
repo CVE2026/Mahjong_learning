@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>麻雀ラーニング — 4人麻雀対局</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ======================================================================
+       ホーム画面（モード選択）
+       ====================================================================== -->
+  <div class="home-screen" id="home-screen">
+    <div class="home-container">
+      <header class="home-hero">
+        <div class="home-logo-row">
+          <span class="brand-logo home-logo" aria-hidden="true">中</span>
+          <div>
+            <h1 class="home-title">麻雀ラーニング</h1>
+            <p class="home-lead">未経験から遊びながら基本ルール・進行・10役を覚える学習ゲーム</p>
+            <p class="home-step-guide">はじめての方へ：①麻雀辞書で牌をチラ見 → ②チュートリアル全8ステップ → ③CPU対戦</p>
+          </div>
+        </div>
+        <div class="home-progress-strip">
+          <span class="progress-pill" id="home-tutorial-progress">チュートリアル：0 / 8 クリア</span>
+          <span class="progress-pill hidden is-graduated" id="home-graduation-badge">🎓 雀魂デビュー準備OK！</span>
+          <span class="progress-pill" id="home-challenge-progress">基本役チャレンジ：0 / 10 クリア</span>
+          <button type="button" class="ctrl-btn sound-toggle-btn" id="btn-sound-home">🔊 音ON</button>
+        </div>
+      </header>
+
+      <div class="home-cards-grid">
+        <!-- モードA: ステップ学習チュートリアル（基礎編4＋雀魂移行編4＝全8ステップ） -->
+        <section class="home-card home-card-tutorial">
+          <div class="home-card-head">
+            <span class="home-card-badge badge-sky">モードA・未経験から雀魂デビューまで</span>
+            <h2>ステップ学習チュートリアル（全8ステップ）</h2>
+            <p>【基礎編】でアガリの仕組みを、【雀魂移行編】で5ブロック理論・ベタオリ守備など実戦の型を体得します。</p>
+            <div class="tut-progress-bar-wrap" aria-hidden="true">
+              <div class="tut-progress-bar-fill" id="home-tutorial-progress-bar" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="tutorial-curriculum" id="home-tutorial-steps"></div>
+        </section>
+
+        <!-- モードB: 基本役チャレンジ -->
+        <section class="home-card home-card-challenge">
+          <div class="home-card-head">
+            <span class="home-card-badge badge-gold">モードB・役を実践で覚える</span>
+            <h2>基本役チャレンジ（全10役）</h2>
+            <p>挑戦したい役を選ぶと狙いやすい配牌からスタート。成立条件チェックリストを見ながらクリアを目指しましょう。</p>
+          </div>
+          <div class="home-card-actions">
+            <button type="button" class="home-cta-btn cta-gold" id="btn-open-challenges">🏆 挑戦する役を選ぶ（10役）</button>
+          </div>
+        </section>
+
+        <!-- アシスト付きCPU対戦 -->
+        <section class="home-card home-card-battle">
+          <div class="home-card-head">
+            <span class="home-card-badge badge-emerald">実戦モード</span>
+            <h2>アシスト付きCPU対戦</h2>
+            <p>補助ラベル・待ち牌ガイド・おすすめヒントを使いながら、CPU 3名と本格的な4人麻雀を対局します。</p>
+          </div>
+          <div class="home-card-actions home-card-actions-row">
+            <button type="button" class="home-cta-btn cta-emerald" id="btn-home-one-hand">🎮 1局戦</button>
+            <button type="button" class="home-cta-btn cta-outline" id="btn-home-tonpu">🀄 東風戦</button>
+            <button type="button" class="home-cta-btn cta-outline" id="btn-home-hanchan">🔥 半荘戦</button>
+          </div>
+        </section>
+
+        <!-- 麻雀辞書 ＆ 役図鑑 -->
+        <section class="home-card home-card-yaku">
+          <div class="home-card-head">
+            <span class="home-card-badge badge-purple">リファレンス</span>
+            <h2>麻雀辞書 ＆ 役図鑑</h2>
+            <p>全34種の牌の読み方・グループ分け・待ちの形・実戦用語（検索対応）と、全標準役＆役満図鑑をいつでも調べられます。</p>
+          </div>
+          <div class="home-card-actions home-card-actions-row">
+            <button type="button" class="home-cta-btn cta-sky" id="btn-home-dictionary">📘 麻雀辞書（牌・用語）</button>
+            <button type="button" class="home-cta-btn cta-outline" id="btn-home-yaku-guide">📖 役図鑑を開く</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       対局・学習プレイ画面
+       ====================================================================== -->
+  <div class="app-shell hidden" id="game-screen">
+    <!-- 上部ヘッダーバー -->
+    <header class="top-bar">
+      <div class="brand">
+        <button type="button" class="ctrl-btn ctrl-btn-home" id="btn-home">🏠 ホーム</button>
+        <span class="brand-logo" aria-hidden="true">中</span>
+        <div class="brand-text">
+          <h1>麻雀ラーニング</h1>
+          <span class="brand-sub" id="game-mode-subtitle">基本ルール・役を覚える4人麻雀</span>
+        </div>
+      </div>
+
+      <div class="status-ticker" id="status-message" role="status" aria-live="polite">
+        対局を準備しています...
+      </div>
+
+      <div class="top-controls">
+        <button type="button" class="ctrl-btn sound-toggle-btn" id="btn-sound-toggle">🔊 音ON</button>
+        <button type="button" class="ctrl-btn ctrl-btn-dict" id="btn-open-dictionary">📘 辞書</button>
+        <button type="button" class="ctrl-btn ctrl-btn-yaku" id="btn-yaku-guide">📖 役図鑑</button>
+        <div class="mode-switch" id="free-mode-switch" role="group" aria-label="対局モード選択">
+          <button type="button" class="mode-btn active" id="mode-one-hand" data-mode="one_hand">1局</button>
+          <button type="button" class="mode-btn" id="mode-tonpu" data-mode="tonpu">東風</button>
+          <button type="button" class="mode-btn" id="mode-hanchan" data-mode="hanchan">半荘</button>
+        </div>
+        <button type="button" class="ctrl-btn" id="btn-restart">やり直す</button>
+      </div>
+    </header>
+
+    <!-- 初心者アシスト ON/OFF トグルバー（コンパクト1行固定） -->
+    <aside class="assist-bar" aria-label="初心者アシスト設定">
+      <div class="assist-bar-inner">
+        <span class="assist-bar-title">🎓 アシスト</span>
+        <div class="assist-toggles">
+          <label class="toggle-chip">
+            <input type="checkbox" id="toggle-assist-labels" checked>
+            <span>牌ラベル</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="toggle-assist-guide" checked>
+            <span>待ち牌ガイド</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="toggle-assist-alerts" checked>
+            <span>つまずき警告</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="toggle-assist-sets">
+            <span>セット色分け</span>
+          </label>
+        </div>
+        <button type="button" class="hint-trigger-btn" id="btn-hint" disabled>💡 おすすめ打牌ヒント</button>
+      </div>
+    </aside>
+
+    <!-- 雀卓エリア（100dvh 固定・スクロールなし・全フローティングUIを内包） -->
+    <main class="table-frame">
+      <div class="mahjong-table">
+        <!-- 左上フローティング：チュートリアル吹き出し / 役チャレンジチェックリスト -->
+        <div class="overlay-top-left">
+          <section class="floating-card tutorial-banner hidden" id="tutorial-banner" aria-label="チュートリアルガイド">
+            <div class="tutorial-bubble-head">
+              <span class="tutorial-step-pill" id="tutorial-step-pill">Step 1 / 4</span>
+              <span class="tutorial-phase-pill" id="tutorial-phase-pill">ガイド練習（前半）</span>
+              <span class="tutorial-turn-pill" id="tutorial-turn-pill">1 / 5 巡目</span>
+            </div>
+            <strong class="tutorial-step-title" id="tutorial-step-title">基本の形</strong>
+            <div class="tutorial-block-counter hidden" id="tutorial-block-counter"></div>
+            <p class="tutorial-speech" id="tutorial-speech"></p>
+            <div class="tutorial-feedback-box hidden" id="tutorial-feedback-box" role="alert"></div>
+          </section>
+
+          <section class="floating-card challenge-banner hidden" id="challenge-banner" aria-label="役チャレンジ条件">
+            <div class="challenge-target-row">
+              <div class="challenge-target-info">
+                <span class="challenge-badge">🏆 狙う役</span>
+                <strong class="challenge-target-name" id="challenge-target-name">断么九</strong>
+                <span class="challenge-target-han" id="challenge-target-han">1飜</span>
+              </div>
+              <button type="button" class="mini-close-btn" id="btn-change-challenge">変更</button>
+            </div>
+            <ul class="challenge-checklist" id="challenge-checklist"></ul>
+          </section>
+        </div>
+
+        <!-- 右上フローティング：ヒント・つまずき防止アラート（閉じる可・盤面シフト0px） -->
+        <div class="overlay-top-right hidden" id="assist-panel">
+          <div class="assist-hint-box hidden" id="assist-hint-box"></div>
+          <div class="assist-alerts hidden" id="assist-alerts"></div>
+        </div>
+        <!-- 対面 (CPU2 / seat 2) -->
+        <section class="seat-area seat-top" id="seat-2">
+          <div class="cpu-header">
+            <span class="wind-badge" id="wind-2">西</span>
+            <span class="player-name" id="name-2">CPU2（対面）</span>
+            <span class="player-score" id="score-2">25,000</span>
+            <span class="riichi-tag hidden" id="riichi-2">リーチ</span>
+          </div>
+          <div class="cpu-hand-row">
+            <div class="cpu-tiles" id="hand-2"></div>
+            <div class="melds-area melds-cpu" id="melds-2"></div>
+          </div>
+          <div class="river river-top" id="river-2"></div>
+          <div class="riichi-stick-slot riichi-stick-h" id="riichi-stick-2" aria-hidden="true"><span class="riichi-stick-bar"></span></div>
+        </section>
+
+        <!-- 中段（左CPU3・中央パネル・右CPU1） -->
+        <div class="middle-band">
+          <!-- 上家 (CPU3 / seat 3) -->
+          <section class="seat-area seat-left" id="seat-3">
+            <div class="cpu-header">
+              <span class="wind-badge" id="wind-3">北</span>
+              <span class="player-name" id="name-3">CPU3（上家）</span>
+              <span class="player-score" id="score-3">25,000</span>
+              <span class="riichi-tag hidden" id="riichi-3">リーチ</span>
+            </div>
+            <div class="cpu-side-body">
+              <div class="cpu-hand-col">
+                <div class="cpu-tiles-compact" id="hand-3"></div>
+                <div class="melds-area melds-cpu" id="melds-3"></div>
+              </div>
+              <div class="river river-side" id="river-3"></div>
+              <div class="riichi-stick-slot riichi-stick-v" id="riichi-stick-3" aria-hidden="true"><span class="riichi-stick-bar"></span></div>
+            </div>
+          </section>
+
+          <!-- 中央ステータス・ドラ・局情報パネル -->
+          <section class="center-hub" aria-label="局情報">
+            <div class="hub-top">
+              <div class="round-title" id="round-label">東1局</div>
+              <div class="hub-counters">
+                <span class="counter-pill" id="honba-label">0本場</span>
+                <span class="counter-pill" id="riichi-sticks-label">供託 0</span>
+              </div>
+            </div>
+
+            <div class="hub-middle">
+              <div class="wall-box">
+                <span class="hub-sublabel">残り牌</span>
+                <span class="wall-count" id="wall-remaining">70</span>
+              </div>
+
+              <div class="dora-box">
+                <span class="dora-heading">ドラ表示牌</span>
+                <div class="dora-indicators-row" id="dora-indicators-row"></div>
+                <span class="dora-actual-text" id="dora-actual-text">ドラ：—</span>
+              </div>
+            </div>
+
+            <!-- 4家風・手番インジケータ -->
+            <div class="turn-compass">
+              <div class="compass-cell compass-top" id="compass-2">
+                <span class="c-wind" id="cwind-2">西</span>
+                <span class="c-score" id="cscore-2">25,000</span>
+              </div>
+              <div class="compass-mid-row">
+                <div class="compass-cell compass-left" id="compass-3">
+                  <span class="c-wind" id="cwind-3">北</span>
+                  <span class="c-score" id="cscore-3">25,000</span>
+                </div>
+                <div class="compass-cell compass-right" id="compass-1">
+                  <span class="c-wind" id="cwind-1">南</span>
+                  <span class="c-score" id="cscore-1">25,000</span>
+                </div>
+              </div>
+              <div class="compass-cell compass-bottom" id="compass-0">
+                <span class="c-wind" id="cwind-0">東</span>
+                <span class="c-score" id="cscore-0">25,000</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 下家 (CPU1 / seat 1) -->
+          <section class="seat-area seat-right" id="seat-1">
+            <div class="cpu-header">
+              <span class="wind-badge" id="wind-1">南</span>
+              <span class="player-name" id="name-1">CPU1（下家）</span>
+              <span class="player-score" id="score-1">25,000</span>
+              <span class="riichi-tag hidden" id="riichi-1">リーチ</span>
+            </div>
+            <div class="cpu-side-body cpu-side-right">
+              <div class="riichi-stick-slot riichi-stick-v" id="riichi-stick-1" aria-hidden="true"><span class="riichi-stick-bar"></span></div>
+              <div class="river river-side" id="river-1"></div>
+              <div class="cpu-hand-col">
+                <div class="cpu-tiles-compact" id="hand-1"></div>
+                <div class="melds-area melds-cpu" id="melds-1"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- プレイヤー（あなた / seat 0） -->
+        <section class="seat-area seat-bottom" id="seat-0">
+          <!-- 自分のリーチ棒＆捨て牌エリア -->
+          <div class="player-river-wrap">
+            <div class="riichi-stick-slot riichi-stick-h" id="riichi-stick-0" aria-hidden="true"><span class="riichi-stick-bar"></span></div>
+            <div class="river river-bottom" id="river-0"></div>
+          </div>
+
+          <!-- プレイヤー情報バー（常時表示はスリムなステータスのみ） -->
+          <div class="player-info-strip" id="action-bar">
+            <div class="player-meta">
+              <span class="wind-badge wind-self" id="wind-0">東</span>
+              <span class="player-name" id="name-0">あなた</span>
+              <span class="player-score" id="score-0">25,000</span>
+              <span class="riichi-tag hidden" id="riichi-0">リーチ</span>
+              <span class="shanten-badge" id="shanten-badge">配牌中</span>
+              <span class="furiten-badge hidden" id="furiten-badge">フリテン</span>
+            </div>
+          </div>
+
+          <!-- 自分の手牌＋ツモ牌＋鳴き牌 -->
+          <div class="player-hand-stage" id="player-hand-stage">
+            <div class="player-hand-group">
+              <div class="player-hand" id="hand-0"></div>
+              <div class="drawn-slot" id="drawn-0"></div>
+            </div>
+            <div class="melds-area melds-player" id="melds-0"></div>
+          </div>
+        </section>
+
+        <!-- 左下フローティング：雀魂風オートトグル群 + コンパクト状況・待ち牌ガイド（盤面シフト0px） -->
+        <div class="overlay-bottom-left" id="overlay-bottom-left">
+          <div class="assist-guide-row hidden" id="assist-guide-row">
+            <div class="assist-progress" id="assist-progress">配牌を確認しています...</div>
+            <div class="assist-waits hidden" id="assist-waits"></div>
+          </div>
+          <div class="auto-toggle-row" id="auto-toggle-row">
+            <label class="no-call-toggle" id="no-call-toggle-wrap" title="ONにするとポン・チー・大明槓を自動スキップします（ロンは停止します）">
+              <input type="checkbox" id="toggle-no-call">
+              <span>鳴き無し</span>
+            </label>
+            <label class="no-call-toggle" id="auto-win-toggle-wrap" title="ONにするとツモ・ロン可能時に自動でアガります">
+              <input type="checkbox" id="toggle-auto-win">
+              <span>自動和了</span>
+            </label>
+            <label class="no-call-toggle" id="auto-tsumogiri-toggle-wrap" title="ONにするとツモった牌を自動で切ります">
+              <input type="checkbox" id="toggle-auto-tsumogiri">
+              <span>ツモ切り</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 雀魂風：打牌ホバー時の「聴牌・待ち牌ポップアップ」（完全オーバーレイ・盤面シフト0px） -->
+        <div class="hover-tenpai-popup hidden" id="hover-tenpai-popup" role="tooltip" aria-live="polite"></div>
+
+        <!-- 雀魂風：筆文字カットイン発声エフェクト（単発・ダブロン/トリロン複数席・流局対応・盤面シフト0px） -->
+        <div class="shout-layer" id="shout-layer" aria-hidden="true"></div>
+        <div class="shout-overlay hidden" id="shout-overlay" aria-hidden="true">
+          <span class="shout-who" id="shout-who"></span>
+          <span class="shout-text" id="shout-text"></span>
+        </div>
+
+        <!-- 和了・流局ワンクッション演出中のスキップ案内（クリックで即リザルト表示） -->
+        <button type="button" class="reveal-skip-hint hidden" id="reveal-skip-hint">▶ クリックで結果を表示</button>
+
+        <!-- 右下フローティング：雀魂風 動的アクションボタン（完全オーバーレイ・盤面シフト0px） -->
+        <div class="action-popup-wrap hidden" id="action-popup-wrap" role="region" aria-label="実行可能なアクション">
+          <!-- 複数チー候補選択ポップアップ -->
+          <div class="chi-chooser hidden" id="chi-chooser">
+            <span class="chi-chooser-title">チーの組み合わせを選択：</span>
+            <div class="chi-options-list" id="chi-options-list"></div>
+          </div>
+
+          <!-- 複数カン候補選択ポップアップ -->
+          <div class="chi-chooser hidden" id="kan-chooser">
+            <span class="chi-chooser-title">カンする牌を選択：</span>
+            <div class="chi-options-list" id="kan-options-list"></div>
+          </div>
+
+          <!-- 反応対象牌バッジ（ポン・チー・カン・ロン停止時に表示） -->
+          <div class="call-context-badge hidden" id="call-context-badge"></div>
+
+          <!-- 実行可能なボタン＋スキップのみ表示 -->
+          <div class="action-popup-buttons" id="action-popup-buttons">
+            <button type="button" class="action-btn btn-tsumo hidden" id="btn-tsumo">ツモ</button>
+            <button type="button" class="action-btn btn-ron hidden" id="btn-ron">ロン</button>
+            <button type="button" class="action-btn btn-riichi hidden" id="btn-riichi">リーチ</button>
+            <button type="button" class="action-btn btn-pon hidden" id="btn-pon">ポン</button>
+            <button type="button" class="action-btn btn-chi hidden" id="btn-chi">チー</button>
+            <button type="button" class="action-btn btn-kan hidden" id="btn-kan">カン</button>
+            <button type="button" class="action-btn btn-kyuushu hidden" id="btn-kyuushu">九種九牌</button>
+            <button type="button" class="action-btn btn-pass hidden" id="btn-pass">スキップ</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- スマホ縦画面時の横画面プレイ推奨オーバーレイ（対局画面のみ表示） -->
+    <div class="portrait-rotate-overlay" id="portrait-rotate-overlay" role="dialog" aria-modal="false" aria-label="横画面プレイのおすすめ">
+      <div class="portrait-rotate-card">
+        <div class="portrait-rotate-icon" aria-hidden="true">📱↻</div>
+        <p class="portrait-rotate-title">スマホは横画面でのプレイがおすすめです</p>
+        <p class="portrait-rotate-sub">画面を横向きにすると、雀卓と手牌が見やすく操作しやすくなります。</p>
+        <button type="button" class="portrait-dismiss-btn" id="btn-dismiss-portrait">このまま縦で続ける</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 終局リザルトモーダル -->
+  <div class="modal-backdrop hidden" id="result-modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-round-tag" id="result-round-tag">東1局</div>
+        <h2 class="modal-title" id="result-title">ツモ和了！</h2>
+        <p class="modal-subtitle" id="result-subtitle"></p>
+      </div>
+
+      <div class="modal-body">
+        <!-- チュートリアル／チャレンジ判定バナー -->
+        <div class="scenario-outcome-banner hidden" id="result-scenario-banner"></div>
+
+        <!-- チュートリアル完了まとめ（このステップで覚えたこと） -->
+        <div class="result-section takeaways-section hidden" id="result-takeaways-section">
+          <div class="section-label">📝 このステップで覚えたこと</div>
+          <ul class="takeaways-list" id="result-takeaways-list"></ul>
+        </div>
+
+        <!-- アガリ牌姿（和了時のみ表示） -->
+        <div class="result-section hidden" id="result-hand-section">
+          <div class="section-label">アガリ牌姿</div>
+          <div class="result-hand-display" id="result-hand-display"></div>
+        </div>
+
+        <!-- 成立役・飜数・合計点（和了時のみ表示） -->
+        <div class="result-section hidden" id="result-yaku-section">
+          <div class="section-label">成立役・符計算</div>
+          <ul class="yaku-list" id="result-yaku-list"></ul>
+          <div class="result-dora-strip hidden" id="result-dora-strip"></div>
+          <div class="ura-dora-row hidden" id="result-ura-dora-row"></div>
+          <div class="score-summary-bar" id="result-score-summary"></div>
+        </div>
+
+        <!-- 流局時のテンパイ状況 -->
+        <div class="result-section hidden" id="result-ryukyoku-section">
+          <div class="section-label">流局時テンパイ状況</div>
+          <div class="ryukyoku-list" id="result-ryukyoku-list"></div>
+        </div>
+
+        <!-- 点数移動表 -->
+        <div class="result-section">
+          <div class="section-label">点数移動</div>
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th>プレイヤー</th>
+                <th>移動前</th>
+                <th>増減</th>
+                <th>移動後</th>
+              </tr>
+            </thead>
+            <tbody id="result-scores-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- 最終順位（対局終了時・東風戦完了時） -->
+        <div class="result-section hidden" id="result-standings-section">
+          <div class="section-label">最終順位</div>
+          <ol class="standings-list" id="result-standings-list"></ol>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="modal-btn modal-btn-secondary" id="btn-result-home">ホームへ</button>
+        <button type="button" class="modal-btn modal-btn-secondary" id="btn-switch-mode"></button>
+        <button type="button" class="modal-btn modal-btn-primary" id="btn-next-round">もう1局</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 基本10役 図鑑モーダル（いつでも開閉可能） -->
+  <div class="modal-backdrop hidden" id="yaku-modal" role="dialog" aria-modal="true" aria-labelledby="yaku-modal-title">
+    <div class="modal-card yaku-modal-card">
+      <div class="modal-header yaku-modal-header">
+        <div>
+          <div class="modal-round-tag">雀魂準拠 役ガイド</div>
+          <h2 class="modal-title" id="yaku-modal-title">麻雀 役図鑑（基本10役・全役・役満）</h2>
+          <p class="modal-subtitle">初心者は「基本10役」から覚えるのがおすすめ。タブ切替で全標準役・役満12種も確認できます。</p>
+        </div>
+        <div class="modal-head-actions">
+          <button type="button" class="modal-switch-btn" id="btn-switch-to-dict">📘 麻雀辞書へ</button>
+          <button type="button" class="modal-close-btn" id="btn-close-yaku-top" aria-label="閉じる">×</button>
+        </div>
+      </div>
+
+      <div class="yaku-filter-bar" role="tablist" aria-label="役の絞り込み">
+        <button type="button" class="yaku-filter-btn active" data-filter="basic">基本10役（初心者おすすめ）</button>
+        <button type="button" class="yaku-filter-btn" data-filter="menzen">門前限定（基本5役）</button>
+        <button type="button" class="yaku-filter-btn" data-filter="open">鳴きOK（基本5役）</button>
+        <button type="button" class="yaku-filter-btn" data-filter="all_standard">全役一覧（1〜6飜）</button>
+        <button type="button" class="yaku-filter-btn" data-filter="yakuman">役満一覧（12種）</button>
+      </div>
+
+      <div class="modal-body yaku-modal-body">
+        <div class="yaku-cards-grid" id="yaku-cards-grid"></div>
+        <div class="yaku-dora-note">
+          <strong>💡 ドラについて：</strong>
+          ドラは持っている枚数ぶん飜数が加算（1枚につき+1飜）されますが、<strong>ドラだけでは「役なし」となりアガれません</strong>。まずは立直・断么九・役牌などを作りやすい役と組み合わせましょう！
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="modal-btn modal-btn-primary" id="btn-close-yaku">対局に戻る</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 基本役チャレンジ 選択モーダル（10役＋クリアバッジ） -->
+  <div class="modal-backdrop hidden" id="challenge-modal" role="dialog" aria-modal="true" aria-labelledby="challenge-modal-title">
+    <div class="modal-card yaku-modal-card">
+      <div class="modal-header yaku-modal-header">
+        <div>
+          <div class="modal-round-tag">モードB・役を覚える</div>
+          <h2 class="modal-title" id="challenge-modal-title">基本役チャレンジ（全10役）</h2>
+          <p class="modal-subtitle">挑戦したい役を選んでミニ実践スタート！成立させてアガるとクリアバッジが付きます。</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="btn-close-challenge-top" aria-label="閉じる">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="challenge-picker-grid" id="challenge-picker-grid"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="modal-btn modal-btn-secondary" id="btn-close-challenge">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- チュートリアル冒頭「1枚図解ブリーフィング」モーダル -->
+  <div class="modal-backdrop hidden" id="tutorial-briefing-modal" role="dialog" aria-modal="true" aria-labelledby="briefing-modal-title">
+    <div class="modal-card briefing-modal-card">
+      <div class="modal-header briefing-modal-header">
+        <div class="modal-round-tag" id="briefing-category-tag">基礎編・Step 1 / 8</div>
+        <h2 class="modal-title" id="briefing-modal-title">Step 1：ゴールを知ろう</h2>
+        <p class="modal-subtitle" id="briefing-headline"></p>
+      </div>
+      <div class="modal-body briefing-modal-body">
+        <ul class="briefing-points" id="briefing-points"></ul>
+        <div class="briefing-diagrams" id="briefing-diagrams"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="modal-btn modal-btn-secondary" id="btn-briefing-home">ホームへ戻る</button>
+        <button type="button" class="modal-btn modal-btn-primary" id="btn-briefing-start">▶ 実践スタート！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- チュートリアル体験解説＆巻き戻しモーダル（Step 3 役なし失敗→やり直し用） -->
+  <div class="modal-backdrop hidden" id="tutorial-insight-modal" role="dialog" aria-modal="true" aria-labelledby="insight-modal-title">
+    <div class="modal-card insight-modal-card">
+      <div class="modal-header insight-modal-header">
+        <div class="modal-round-tag" id="insight-modal-tag">重要体験！</div>
+        <h2 class="modal-title" id="insight-modal-title">待ち牌が出たのにアガれませんでした！</h2>
+        <p class="modal-subtitle" id="insight-modal-subtitle"></p>
+      </div>
+      <div class="modal-body">
+        <div class="insight-body-box" id="insight-modal-body"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="modal-btn modal-btn-primary" id="btn-insight-rewind">⏪ 鳴く前に戻ってリベンジする！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ビジュアル麻雀辞書モーダル（全34種＋赤ドラ・分類・形と待ち・ルール用語・即時検索対応） -->
+  <div class="modal-backdrop hidden" id="dictionary-modal" role="dialog" aria-modal="true" aria-labelledby="dict-modal-title">
+    <div class="modal-card dict-modal-card">
+      <div class="modal-header yaku-modal-header dict-modal-header">
+        <div>
+          <div class="modal-round-tag">ビジュアル入門リファレンス</div>
+          <h2 class="modal-title" id="dict-modal-title">📘 麻雀辞書（牌の読み方・ルール用語）</h2>
+          <p class="modal-subtitle">牌をクリックすると詳しい読み方・分類・次のドラ牌を確認できます。</p>
+        </div>
+        <div class="modal-head-actions">
+          <button type="button" class="modal-switch-btn" id="btn-switch-to-yaku">📖 役図鑑へ</button>
+          <button type="button" class="modal-close-btn" id="btn-close-dict-top" aria-label="閉じる">×</button>
+        </div>
+      </div>
+
+      <!-- キーワード即時検索バー（漢字・カタカナ・ひらがな対応） -->
+      <div class="dict-toolbar">
+        <div class="dict-search-wrap">
+          <span class="dict-search-icon" aria-hidden="true">🔍</span>
+          <input type="text" class="dict-search-input" id="dict-search-input" placeholder="キーワード検索（例：いーそー、りゃんめん、ふりてん、赤、ドラ…）" autocomplete="off">
+          <button type="button" class="dict-search-clear hidden" id="btn-dict-search-clear" aria-label="検索をクリア">×</button>
+        </div>
+        <div class="dict-tabs" role="tablist" aria-label="辞書カテゴリ">
+          <button type="button" class="dict-tab-btn active" data-tab="tiles">🀄 牌の種類と読み方</button>
+          <button type="button" class="dict-tab-btn" data-tab="groups">🗂 牌のグループ分け</button>
+          <button type="button" class="dict-tab-btn" data-tab="shapes">🧩 形・面子・待ち</button>
+          <button type="button" class="dict-tab-btn" data-tab="terms">📚 ルール・実戦用語</button>
+        </div>
+      </div>
+
+      <div class="modal-body dict-modal-body" id="dict-content-root"></div>
+
+      <!-- 牌クリック詳細ミニバー -->
+      <div class="dict-tile-inspector" id="dict-tile-inspector" aria-live="polite">
+        <span class="dict-inspector-hint">💡 辞書内の牌をクリックすると、ここに「正式名・読み方・分類・次のドラ牌」が表示されます。</span>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="modal-btn modal-btn-primary" id="btn-close-dict">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 依存順に読み込み（ES Modules 不使用・file:// 対応） -->
+  <script src="js/tiles.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/scenarios.js"></script>
+  <script src="js/dictionary.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
