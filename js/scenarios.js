@@ -30,24 +30,38 @@
     challengeCleared: {}
   };
 
+  function sanitizeFlagMap(obj) {
+    var clean = {};
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return clean;
+    var keys = Object.keys(obj);
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;
+      if (obj[k] === true) clean[k] = true;
+    }
+    return clean;
+  }
+
   function loadProgress() {
     try {
       if (typeof root.localStorage !== 'undefined') {
         var raw = root.localStorage.getItem(STORAGE_KEY);
         if (raw) {
           var parsed = JSON.parse(raw);
-          return {
-            tutorialCleared: (parsed && parsed.tutorialCleared) || {},
-            challengeCleared: (parsed && parsed.challengeCleared) || {}
-          };
+          if (parsed && typeof parsed === 'object') {
+            return {
+              tutorialCleared: sanitizeFlagMap(parsed.tutorialCleared),
+              challengeCleared: sanitizeFlagMap(parsed.challengeCleared)
+            };
+          }
         }
       }
     } catch (e) {
       // ignore storage errors
     }
     return {
-      tutorialCleared: Object.assign({}, memoryFallbackProgress.tutorialCleared),
-      challengeCleared: Object.assign({}, memoryFallbackProgress.challengeCleared)
+      tutorialCleared: sanitizeFlagMap(memoryFallbackProgress.tutorialCleared),
+      challengeCleared: sanitizeFlagMap(memoryFallbackProgress.challengeCleared)
     };
   }
 

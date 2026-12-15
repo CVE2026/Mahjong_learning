@@ -3866,6 +3866,7 @@ body.assist-sets-on .set-bar-slot.has-group .set-bar-label {
 }
 
 .tut-progress-bar-fill {
+  width: 0%;
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, #38bdf8, #22c55e, #fbbf24);

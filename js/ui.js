@@ -3056,8 +3056,15 @@
 
       var summary = document.createElement('div');
       summary.className = 'dict-summary-banner';
-      summary.innerHTML =
-        '🔍 「<strong>' + query.replace(/</g, '&lt;') + '</strong>」の検索結果：<strong>' + res.total + '件</strong>ヒットしました。';
+      summary.appendChild(document.createTextNode('🔍 「'));
+      var qStrong = document.createElement('strong');
+      qStrong.textContent = query;
+      summary.appendChild(qStrong);
+      summary.appendChild(document.createTextNode('」の検索結果：'));
+      var countStrong = document.createElement('strong');
+      countStrong.textContent = res.total + '件';
+      summary.appendChild(countStrong);
+      summary.appendChild(document.createTextNode('ヒットしました。'));
       root.appendChild(summary);
 
       if (res.tiles.length > 0) {
@@ -3815,7 +3822,8 @@
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     // ===== イベントバインド =====

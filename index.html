@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none';">
   <title>麻雀ラーニング — 4人麻雀対局</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -37,7 +38,7 @@
             <h2>ステップ学習チュートリアル（全8ステップ）</h2>
             <p>【基礎編】でアガリの仕組みを、【雀魂移行編】で5ブロック理論・ベタオリ守備など実戦の型を体得します。</p>
             <div class="tut-progress-bar-wrap" aria-hidden="true">
-              <div class="tut-progress-bar-fill" id="home-tutorial-progress-bar" style="width: 0%"></div>
+              <div class="tut-progress-bar-fill" id="home-tutorial-progress-bar"></div>
             </div>
           </div>
           <div class="tutorial-curriculum" id="home-tutorial-steps"></div>
