@@ -6,7 +6,7 @@
 ## プレイ
 
 * **Webブラウザで遊ぶ（GitHub Pages）**  
-  `https://<ユーザー名>.github.io/Mahjong_training/`
+  `https://CVE2026.github.io/Mahjong_training/`
 * **ローカル環境で遊ぶ**  
   リポジトリをダウンロードし、`index.html` をブラウザで開くだけでそのまま動作します。（インストールやサーバー起動は不要）
 
