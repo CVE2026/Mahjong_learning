@@ -858,6 +858,7 @@
     // 和了・流局ワンクッション演出（発声カットイン＋倒牌公開 → 1.5s/1.2s後にリザルト表示）
     var revealGen = 0;
     var revealTimer = null;
+    var revealStartedAt = 0;
     var revealPendingKey = '';
     var revealCompletedKey = '';
     var revealPendingPayload = null;
@@ -880,6 +881,7 @@
       revealPendingKey = '';
       revealCompletedKey = '';
       revealPendingPayload = null;
+      revealStartedAt = 0;
       clearShoutLayer();
       if (els.revealSkipHint) els.revealSkipHint.classList.add('hidden');
       if (els.resultModal) {
@@ -1193,7 +1195,7 @@
     function showShout(payload) {
       var snap = controller.getSnapshot();
       var duration = (payload.type === 'ron' || payload.type === 'tsumo')
-        ? 1450
+        ? 1550
         : ((payload.type === 'ryukyoku' || payload.type === 'abortive') ? 1150 : 950);
 
       if (els.shoutLayer) {
@@ -1210,7 +1212,8 @@
           var posCls = (typeof sIdx === 'number' && sIdx >= 0 && sIdx <= 3)
             ? ('seat-pos-' + sIdx)
             : 'seat-pos-center';
-          box.className = 'shout-overlay type-' + payload.type + ' ' + posCls;
+          var isPlayerWin = sIdx === 0 && (payload.type === 'ron' || payload.type === 'tsumo');
+          box.className = 'shout-overlay type-' + payload.type + ' ' + posCls + (isPlayerWin ? ' is-player-win' : '');
 
           var whoText = (typeof sIdx === 'number' && snap.players[sIdx])
             ? snap.players[sIdx].name
@@ -1412,7 +1415,7 @@
         meta.className = 'hover-wait-meta';
         meta.innerHTML =
           '<span class="hover-wait-rem' + (wi.remaining === 0 ? ' is-zero' : '') + '">残り ' + wi.remaining + '枚</span>' +
-          '<span class="hover-wait-yaku">' + escapeHtml(wi.yakuText) + '</span>';
+          '<span class="hover-wait-yaku" title="飜（ハン）＝役の強さポイント。増えるほど高得点！">' + escapeHtml(wi.yakuText) + '</span>';
         item.appendChild(meta);
         list.appendChild(item);
       }
@@ -1824,6 +1827,7 @@
           if (revealTimer) clearTimeout(revealTimer);
           revealPendingKey = resKey;
           revealPendingPayload = { res: resObj, doraTypeSet: doraTypeSet, key: resKey };
+          revealStartedAt = Date.now();
           if (els.revealSkipHint) els.revealSkipHint.classList.remove('hidden');
 
           var capturedGen = ++revealGen;
@@ -2178,6 +2182,18 @@
         return wrap;
       }
 
+      var isEndWin = (snap.phase === 'ROUND_OVER' || snap.phase === 'MATCH_OVER') &&
+        snap.roundResult &&
+        (snap.roundResult.type === 'tsumo' || snap.roundResult.type === 'ron');
+      var humanIsWinner = Boolean(
+        isEndWin &&
+        (snap.roundResult.winnerSeat === 0 ||
+          (Array.isArray(snap.roundResult.winners) &&
+            snap.roundResult.winners.some(function (w) { return w.seat === 0; })))
+      );
+      var humanWinType = humanIsWinner ? snap.roundResult.type : null;
+
+      els.hand0.classList.toggle('hand-win-celebrate', humanIsWinner);
       els.hand0.innerHTML = '';
       for (var i = 0; i < human.hand.length; i++) {
         var tile = human.hand[i];
@@ -2266,9 +2282,13 @@
         }
 
         var tag = document.createElement('span');
-        tag.className = 'drawn-tag';
-        tag.textContent = 'ツモ';
+        tag.className = 'drawn-tag' + (humanWinType === 'tsumo' ? ' is-win-tag' : '');
+        tag.textContent = humanWinType === 'tsumo' ? 'ツモ和了' : 'ツモ';
         els.drawn0.appendChild(tag);
+
+        var dExtraClasses = [];
+        if (canDiscard && selectedTouchTileId === dTile.id) dExtraClasses.push('tile-touch-selected');
+        if (humanWinType === 'tsumo') dExtraClasses.push('tile-win-glow');
 
         var dTileEl = createTileElement(dTile, {
           size: 'lg',
@@ -2282,7 +2302,7 @@
           hintRecommended: Boolean(activeHint && activeHint.tileId === dTile.id),
           tutorialTarget: dTutTarget,
           safeGenbutsu: dSafeGenbutsu,
-          extraClass: (canDiscard && selectedTouchTileId === dTile.id) ? 'tile-touch-selected' : '',
+          extraClass: dExtraClasses.join(' '),
           onClick: function () {
             if (isTouchInteractionMode()) {
               if (selectedTouchTileId === dTile.id) {
@@ -2303,6 +2323,23 @@
           } : null
         });
         els.drawn0.appendChild(buildHandTileWrap(dTileEl, dGrp));
+      } else if (humanWinType === 'ron' && snap.roundResult && snap.roundResult.winTile) {
+        // プレイヤー自身がロン和了した時は、アガリ牌を右脇に金色発光で添える
+        var ronTile = snap.roundResult.winTile;
+        var ronTag = document.createElement('span');
+        ronTag.className = 'drawn-tag is-win-tag';
+        ronTag.textContent = 'ロン和了';
+        els.drawn0.appendChild(ronTag);
+
+        var ronTileEl = createTileElement(ronTile, {
+          size: 'lg',
+          clickable: false,
+          isDora: Boolean(doraTypeSet[ronTile.typeId]),
+          doraShimmer: true,
+          showAssistLabel: true,
+          extraClass: 'tile-win-glow'
+        });
+        els.drawn0.appendChild(buildHandTileWrap(ronTileEl, null));
       }
     }
 
@@ -2433,7 +2470,7 @@
             textWrap.className = 'wait-chip-info';
             textWrap.innerHTML =
               '<span class="wait-chip-name">' + escapeHtml(wa.def.name) + '</span>' +
-              '<span class="wait-chip-yaku">' + escapeHtml(yakuSummary) + '</span>';
+              '<span class="wait-chip-yaku" title="飜（ハン）＝役の強さポイント。増えるほど高得点！">' + escapeHtml(yakuSummary) + '</span>';
             chip.appendChild(textWrap);
             els.assistWaits.appendChild(chip);
           }
@@ -3379,7 +3416,7 @@
             : (item.han + '飜');
           li.innerHTML =
             '<span class="yaku-name">' + escapeHtml(item.name) + '</span>' +
-            '<span class="yaku-han">' + escapeHtml(hanText) + '</span>';
+            '<span class="yaku-han" title="飜（ハン）＝役の強さポイント">' + escapeHtml(hanText) + '</span>';
           els.resultYakuList.appendChild(li);
         }
 
@@ -3440,8 +3477,12 @@
           ? ev.rankName
           : (ev.fu + '符 ' + ev.totalHan + '飜' + (ev.limitName ? '・' + ev.limitName : ''));
 
+        var hanTipLabel = ev.isYakuman ? '（最高ランク役！）' : '（役ポイント合計）';
         els.resultScoreSummary.innerHTML =
-          '<span class="summary-han">' + escapeHtml(hanFuText) + '</span>' +
+          '<span class="summary-han-wrap" title="飜（ハン）＝役の強さポイント。数が増えるほど高得点になります">' +
+            '<span class="summary-han">' + escapeHtml(hanFuText) + '</span>' +
+            '<span class="summary-han-tip">' + escapeHtml(hanTipLabel) + '</span>' +
+          '</span>' +
           '<span class="summary-points">' + formatScore(ev.totalPoints) + '点' + escapeHtml(bonusText) + '</span>';
 
         // ダブロン・トリロン時の2人目以降サマリー
@@ -3906,7 +3947,7 @@
     }
     if (els.mahjongTable) {
       els.mahjongTable.addEventListener('click', function () {
-        if (revealTimer) {
+        if (revealTimer && (Date.now() - revealStartedAt >= 200)) {
           finishPendingRevealNow();
         }
       });
@@ -3923,12 +3964,14 @@
     if (els.btnSoundHome) els.btnSoundHome.addEventListener('click', onToggleSound);
     if (els.btnSoundToggle) els.btnSoundToggle.addEventListener('click', onToggleSound);
 
-    els.btnTsumo.addEventListener('click', function () {
+    els.btnTsumo.addEventListener('click', function (e) {
+      e.stopPropagation();
       handleHumanActionClick('tsumo', function () {
         controller.humanTsumo();
       });
     });
-    els.btnRon.addEventListener('click', function () {
+    els.btnRon.addEventListener('click', function (e) {
+      e.stopPropagation();
       handleHumanActionClick('ron', function () {
         controller.humanRon();
       });

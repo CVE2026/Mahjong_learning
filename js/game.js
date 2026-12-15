@@ -1625,7 +1625,8 @@
     var tsumoRank = evalResult.isYakuman
       ? evalResult.rankName
       : (evalResult.limitName || (evalResult.fu + '符' + evalResult.totalHan + '飜'));
-    var tsumoBanner = winner.name + ' が ツモ！（' + tsumoRank + ' ' + Number(evalResult.totalPoints).toLocaleString('ja-JP') + '点）';
+    var tsumoBanner = (winnerSeat === 0 ? 'あなたの ツモ！' : (winner.name + ' が ツモ！')) +
+      '（' + tsumoRank + ' ' + Number(evalResult.totalPoints).toLocaleString('ja-JP') + '点）';
 
     this._finalizeRound({
       type: 'tsumo',
@@ -1715,7 +1716,8 @@
     var pRank = pEv.isYakuman ? pEv.rankName : (pEv.limitName || (pEv.fu + '符' + pEv.totalHan + '飜'));
     var ronBanner = ronList.length > 1
       ? (ronNames + ' が ' + shoutText)
-      : (primaryWinner.name + ' が ロン！（' + pRank + ' ' + Number(pEv.totalPoints).toLocaleString('ja-JP') + '点）');
+      : ((primary.seat === 0 ? 'あなたの ロン！' : (primaryWinner.name + ' が ロン！')) +
+          '（' + pRank + ' ' + Number(pEv.totalPoints).toLocaleString('ja-JP') + '点）');
 
     this._finalizeRound({
       type: 'ron',
