@@ -497,7 +497,7 @@
     };
 
     s.currentTurn = s.dealerSeat;
-    s.statusMessage = cfg.startMessage || (cfg.title + ' 開始！');
+    s.statusMessage = cfg.startMessage || (cfg.title + 'を開始します。');
     this._emit();
 
     this._beginTurnDraw(s.dealerSeat);
@@ -548,7 +548,7 @@
     }
 
     s.currentTurn = dealerSeat;
-    s.statusMessage = s.roundLabel + (honba > 0 ? ' ' + honba + '本場' : '') + ' 開始！';
+    s.statusMessage = s.roundLabel + (honba > 0 ? ' ' + honba + '本場' : '') + 'を開始します。';
     this._emit();
 
     this._beginTurnDraw(dealerSeat);
@@ -666,8 +666,8 @@
           s.humanActions.kanOptions = kanOptions;
           s.humanActions.canPass = true;
           s.statusMessage = canTsumo
-            ? 'ツモ和了できます！（' + tsumoEval.yakuNames.join('・') + '）'
-            : 'リーチ後の暗槓が可能です';
+            ? 'ツモ和了できます（' + tsumoEval.yakuNames.join('・') + '）。'
+            : 'リーチ後の暗槓が可能です。';
           this._emit();
           if (!isTutHuman && this.humanAutoWin && canTsumo) {
             this._schedule(function () {
@@ -691,14 +691,14 @@
         s.humanActions.kanOptions = kanOptions;
         s.humanActions.canKyuushu = canKyuushu;
         s.statusMessage = canTsumo
-          ? 'ツモ和了できます！または切る牌を選んでください'
+          ? 'ツモ和了できます。または切る牌を選んでください。'
           : (riichiDiscardTypeIds.length > 0
-            ? 'テンパイ！リーチ宣言または切る牌を選んでください'
+            ? 'テンパイです。リーチ宣言または切る牌を選んでください。'
             : (canKyuushu
-              ? '九種九牌で途中流局できます（続行も可能です）'
+              ? '九種九牌で途中流局できます（続行も可能です）。'
               : (kanOptions.length > 0
-                ? 'カン可能です！または切る牌を選んでください'
-                : 'あなたの番です：切る牌を選んでください')));
+                ? 'カンができます。または切る牌を選んでください。'
+                : 'あなたの番です。切る牌を選んでください。')));
         this._emit();
         if (!isTutHuman && this.humanAutoWin && canTsumo) {
           this._schedule(function () {
@@ -1284,7 +1284,7 @@
         cpuRons: cpuRons,
         onNoChankan: onNoChankan
       };
-      s.statusMessage = s.players[kanSeat].name + ' のカン（' + kanTile.name + '）に対して槍槓ロンが可能です！';
+      s.statusMessage = s.players[kanSeat].name + ' のカン（' + kanTile.name + '）に対して槍槓ロンが可能です。';
       this._emit();
       return;
     }
@@ -1360,7 +1360,7 @@
     caller.drawnTile = null;
 
     s.currentTurn = callerSeat;
-    s.statusMessage = caller.name + ' が ' + tileObj.name + ' をカン（大明槓）！';
+    s.statusMessage = caller.name + ' が ' + tileObj.name + ' をカン（大明槓）しました。';
     this._shout(callerSeat, 'kan', 'カン！');
 
     this._drawRinshanAfterKan(callerSeat);
@@ -1407,7 +1407,7 @@
     });
     player.sameTurnDiscards = [];
 
-    s.statusMessage = player.name + ' が ' + Tiles.getTileType(typeId).name + ' を暗槓！';
+    s.statusMessage = player.name + ' が ' + Tiles.getTileType(typeId).name + ' を暗槓しました。';
     this._shout(seat, 'kan', 'カン！');
 
     this._drawRinshanAfterKan(seat);
@@ -1458,7 +1458,7 @@
     }
     player.sameTurnDiscards = [];
 
-    s.statusMessage = player.name + ' が ' + Tiles.getTileType(typeId).name + ' を加槓！';
+    s.statusMessage = player.name + ' が ' + Tiles.getTileType(typeId).name + ' を加槓しました。';
     this._shout(seat, 'kan', 'カン！');
 
     this._drawRinshanAfterKan(seat);
@@ -1498,7 +1498,7 @@
 
     s.currentTurn = callerSeat;
     s.forbiddenDiscardTypeIds = [tileObj.typeId];
-    s.statusMessage = caller.name + ' が ' + tileObj.name + ' をポン！';
+    s.statusMessage = caller.name + ' が ' + tileObj.name + ' をポンしました。';
     this._shout(callerSeat, 'pon', 'ポン！');
 
     this._afterMeldWaitDiscard(callerSeat);
@@ -1553,7 +1553,7 @@
 
     s.currentTurn = callerSeat;
     s.forbiddenDiscardTypeIds = forbidden;
-    s.statusMessage = caller.name + ' が ' + tileObj.name + ' をチー！';
+    s.statusMessage = caller.name + ' が ' + tileObj.name + ' をチーしました。';
     this._shout(callerSeat, 'chi', 'チー！');
 
     this._afterMeldWaitDiscard(callerSeat);
@@ -1573,7 +1573,7 @@
     if (player.isHuman) {
       s.phase = 'WAIT_HUMAN_DISCARD';
       s.humanActions = this._emptyHumanActions();
-      s.statusMessage = '鳴き完了：切る牌を選んでください';
+      s.statusMessage = '鳴きが完了しました。切る牌を選んでください。';
       this._emit();
       return;
     }
@@ -2017,8 +2017,8 @@
     if (s.phase !== 'WAIT_HUMAN_DISCARD' || !s.humanActions.canRiichi) return;
     s.humanActions.riichiSelecting = !s.humanActions.riichiSelecting;
     s.statusMessage = s.humanActions.riichiSelecting
-      ? 'リーチ宣言：ハイライトされた牌から切る牌を選んでください'
-      : 'あなたの番です：切る牌を選んでください';
+      ? 'リーチ宣言：ハイライトされた牌から切る牌を選んでください。'
+      : 'あなたの番です。切る牌を選んでください。';
     this._emit();
   };
 
@@ -2124,8 +2124,8 @@
       } else {
         s.humanActions.kanSelecting = !s.humanActions.kanSelecting;
         s.statusMessage = s.humanActions.kanSelecting
-          ? 'カンする牌を選んでください'
-          : 'あなたの番です：切る牌を選んでください';
+          ? 'カンする牌を選んでください。'
+          : 'あなたの番です。切る牌を選んでください。';
         this._emit();
         return;
       }

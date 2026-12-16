@@ -284,7 +284,7 @@
       hanLabel: '1飜',
       openType: 'menzen',
       openLabel: '門前限定',
-      desc: '1回も鳴かずにテンパイし、1,000点を出して「リーチ」を宣言してアガる最も基本の役です。',
+      desc: '鳴かずにテンパイし、1,000点を出してリーチを宣言してアガる基本役です。',
       exampleHand: '123m 456p 789s 23m 99s',
       exampleWin: '4m',
       exampleMelds: [],
@@ -297,7 +297,7 @@
       hanLabel: '1飜',
       openType: 'menzen',
       openLabel: '門前限定',
-      desc: '1回も鳴かずに、自分のツモ（山から引いた牌）でアガると自動で1飜つきます。',
+      desc: '鳴かずに自分のツモ（山から引いた牌）でアガると1飜付きます。',
       exampleHand: '123m 456p 789s 24m 55z',
       exampleWin: '3m',
       exampleMelds: [],
@@ -310,7 +310,7 @@
       hanLabel: '1飜',
       openType: 'open',
       openLabel: '鳴きOK',
-      desc: '1・9・字牌を一切使わず、「2〜8の数牌」だけで揃える作りやすい定番役です。',
+      desc: '1・9・字牌を使わず、2〜8の数牌だけで揃える役です。',
       exampleHand: '234m 456p 678s 33m 55p',
       exampleWin: '3m',
       exampleMelds: [],
@@ -323,7 +323,7 @@
       hanLabel: '各1飜',
       openType: 'open',
       openLabel: '鳴きOK',
-      desc: '白・發・中、または場風（東など）・自分の風牌を3枚揃えると成立。ポンしても有効です。',
+      desc: '白・發・中、または場風（東など）・自風の牌を3枚揃えると成立します（ポン可）。',
       exampleHand: '234m 567p 789s 2s',
       exampleWin: '2s',
       exampleMelds: [{ type: 'pon', tiles: ['5z', '5z', '5z'] }],
@@ -336,7 +336,7 @@
       hanLabel: '1飜',
       openType: 'menzen',
       openLabel: '門前限定',
-      desc: '門前で「4つすべて順子＋役牌以外の雀頭＋両面待ち（例：2・3待ちの1か4）」を満たすと成立します。',
+      desc: '門前で「4順子・役牌以外の雀頭・両面待ち（例：2・3待ちの1か4）」を満たすと成立します。',
       exampleHand: '23m 456p 789s 123p 88m',
       exampleWin: '4m',
       exampleMelds: [],
@@ -349,7 +349,7 @@
       hanLabel: '1飜',
       openType: 'menzen',
       openLabel: '門前限定',
-      desc: '門前で、まったく同じ種類・数字の順子（例：二三四萬を2組）を作ると成立します。',
+      desc: '門前で、同じ種類・数字の順子（例：二三四萬を2組）を揃えると成立します。',
       exampleHand: '234m 23m 567p 789s 99p',
       exampleWin: '4m',
       exampleMelds: [],
@@ -362,7 +362,7 @@
       hanLabel: '2飜',
       openType: 'menzen',
       openLabel: '門前限定',
-      desc: '4面子ではなく「異なる7種類の対子（ペア）」を揃える特殊な役です（同じ牌4枚は2対子になりません）。',
+      desc: '4面子ではなく、異なる7種類の対子（ペア）を揃える特殊形です（同じ牌4枚は2対子になりません）。',
       exampleHand: '11m 44m 22p 66p 33s 88s 7z',
       exampleWin: '7z',
       exampleMelds: [],
@@ -375,7 +375,7 @@
       hanLabel: '2飜',
       openType: 'open',
       openLabel: '鳴きOK',
-      desc: '4面子すべてを同じ牌3枚（刻子）で揃える役です。ポンを積極的に使って狙えます。',
+      desc: '4面子すべてを同じ牌3枚（刻子）で揃える役です。ポンを使って狙えます。',
       exampleHand: '222m 88p 55s',
       exampleWin: '8p',
       exampleMelds: [
@@ -391,7 +391,7 @@
       hanLabel: '門前3飜 / 鳴き2飜',
       openType: 'kuisagari',
       openLabel: '食い下がり',
-      desc: '1種類の数牌（萬子・筒子・索子のどれか）と字牌だけで揃える高打点役です。鳴くと2飜になります。',
+      desc: '1種類の数牌（萬子・筒子・索子のいずれか）と字牌だけで揃える役です。鳴くと2飜になります。',
       exampleHand: '123m 456m 789m 555z 1z',
       exampleWin: '1z',
       exampleMelds: [],
@@ -404,7 +404,7 @@
       hanLabel: '門前6飜 / 鳴き5飜',
       openType: 'kuisagari',
       openLabel: '食い下がり',
-      desc: '字牌も混ぜず、1種類の数牌だけで14枚すべてを揃える超高打点役です。門前なら単独で跳満になります。',
+      desc: '字牌を含めず、1種類の数牌だけで14枚すべてを揃える役です。門前なら単独で跳満になります。',
       exampleHand: '123p 345p 567p 78p 22p',
       exampleWin: '9p',
       exampleMelds: [],
@@ -941,12 +941,12 @@
 
     function showStep3InsightModal() {
       if (!els.tutorialInsightModal) return;
-      els.insightModalTitle.textContent = '😱 待ち牌「四索」が出たのにロンできませんでした！';
-      els.insightModalSubtitle.textContent = '形は完璧な4セット1ペアなのに、そのままスルーされてしまいました…';
+      els.insightModalTitle.textContent = '待ち牌「四索」が出ましたがロンできませんでした';
+      els.insightModalSubtitle.textContent = '4セット1ペアは揃っていますが、役がないためアガれません。';
       els.insightModalBody.innerHTML =
-        '<div class="insight-callout">⚠️ 原因：鳴いたせいで「立直」も「門前ツモ」も消え、手牌に「役」が1つもない【役なし】になっていたためです。</div>' +
-        '<p>手牌には一萬・九萬が入っているためタンヤオにならず、白・發・中などの役牌もありません。この状態でチーやポンをすると、形だけ揃っても絶対にアガれない「詰み」状態になりやすいのです。</p>' +
-        '<div class="insight-tip">💡 解決策：役が決まっていない時は鳴かずに「スキップ」して門前を守り、「立直（リーチ）」を狙いましょう！下のボタンで鳴く前に戻ってリベンジできます。</div>';
+        '<div class="insight-callout">原因：鳴いたことで「立直」「門前ツモ」が使えなくなり、役が1つもない「役なし」になっていました。</div>' +
+        '<p>手牌に一萬・九萬があるためタンヤオにならず、役牌もありません。この状態で鳴くと、形が揃ってもアガれない状態になります。</p>' +
+        '<div class="insight-tip">対処法：鳴いても残る役がない時は「スキップ」して門前を保ち、リーチを狙います。下のボタンで鳴く前に戻れます。</div>';
       els.tutorialInsightModal.classList.remove('hidden');
       Sound.playError();
     }
@@ -1097,7 +1097,7 @@
           tileId: null,
           typeId: null,
           tileName: null,
-          reason: '🎉 ツモ和了できます！下の赤い「ツモ」ボタンを押してアガりましょう。',
+          reason: 'ツモ和了できます。「ツモ」ボタンを押してください。',
           handSignature: getHumanHandSignature(snap)
         };
       }
@@ -1143,9 +1143,9 @@
         var waits = Engine.getWaitingTiles(remaining, human.melds);
         var waitStr = waits.map(function (c) { return Tiles.getTileType(c).name; }).join('・');
         if (snap.humanActions.canRiichi && snap.humanActions.riichiDiscardTypeIds.indexOf(tid) !== -1) {
-          reason = '「' + def.name + '」を切るとテンパイになります（待ち：' + waitStr + '）。リーチ宣言もおすすめです！';
+          reason = '「' + def.name + '」を切るとテンパイ（待ち：' + waitStr + '）です。リーチも選べます。';
         } else {
-          reason = '「' + def.name + '」を切るとテンパイになります（待ち：' + waitStr + '）。';
+          reason = '「' + def.name + '」を切るとテンパイ（待ち：' + waitStr + '）になります。';
         }
       } else {
         // 孤立牌かどうかを解析して分かりやすい理由を生成
@@ -1168,14 +1168,14 @@
             tid === Tiles.toTypeId(snap.roundWind) ||
             tid === Tiles.toTypeId(human.seatWind);
           reason = isYakuhai
-            ? '「' + def.name + '」は1枚だけの孤立した字牌です。面子を作りやすい数牌を残してテンパイに近づけましょう。'
-            : '「' + def.name + '」は役にならない孤立した字牌（オタ風）なので、切っても手牌の形が崩れにくいです。';
+            ? '「' + def.name + '」は1枚だけの孤立した字牌です。組を作りやすい数牌を残します。'
+            : '「' + def.name + '」は役にならない孤立字牌のため、切っても形が崩れにくいです。';
         } else if (def.isTerminal && isSingle && !hasNeighbor) {
-          reason = '「' + def.name + '」は孤立した端牌（1・9）なので、真ん中の数牌より組み合わせを作りにくく切りやすいです。';
+          reason = '「' + def.name + '」は孤立した端牌（1・9）で、順子を作りにくいため切りやすい牌です。';
         } else if (!def.isHonor && isSingle && !hasNeighbor) {
-          reason = '「' + def.name + '」は周りの牌とつながりがない孤立牌なので、切っても形が崩れずテンパイに近づきます。';
+          reason = '「' + def.name + '」は周囲と繋がらない孤立牌のため、切っても形が崩れません。';
         } else {
-          reason = '「' + def.name + '」を切ると形が最も整い、テンパイに近づく有効牌を最も多く残せます（あと' + afterShanten + '枚でテンパイ）。';
+          reason = '「' + def.name + '」を切ると有効牌を最も多く残せます（あと' + afterShanten + '枚でテンパイ）。';
         }
       }
 
@@ -1395,10 +1395,10 @@
       var head = document.createElement('div');
       head.className = 'hover-tenpai-head';
       head.innerHTML =
-        '<span>🎯 「' + escapeHtml(entry.discardDef.name) + '」切りでテンパイ</span>' +
+        '<span>「' + escapeHtml(entry.discardDef.name) + '」切りでテンパイ</span>' +
         '<span class="hover-tenpai-total">残り計 ' + entry.totalRemaining + '枚</span>' +
-        (entry.isFuriten ? '<span class="hover-tenpai-warn-pill">⚠ フリテン（ロン不可）</span>' : '') +
-        (entry.allNoYaku ? '<span class="hover-tenpai-warn-pill">⚠ 役なし</span>' : '');
+        (entry.isFuriten ? '<span class="hover-tenpai-warn-pill">フリテン（ロン不可）</span>' : '') +
+        (entry.allNoYaku ? '<span class="hover-tenpai-warn-pill">役なし</span>' : '');
       els.hoverTenpaiPopup.appendChild(head);
 
       var list = document.createElement('div');
@@ -1415,7 +1415,7 @@
         meta.className = 'hover-wait-meta';
         meta.innerHTML =
           '<span class="hover-wait-rem' + (wi.remaining === 0 ? ' is-zero' : '') + '">残り ' + wi.remaining + '枚</span>' +
-          '<span class="hover-wait-yaku" title="飜（ハン）＝役の強さポイント。増えるほど高得点！">' + escapeHtml(wi.yakuText) + '</span>';
+          '<span class="hover-wait-yaku" title="飜（ハン）＝役の強さポイント。増えるほど高得点になります">' + escapeHtml(wi.yakuText) + '</span>';
         item.appendChild(meta);
         list.appendChild(item);
       }
@@ -1742,10 +1742,10 @@
             }
             var totalBlocks = cSets + cPairs + cTaatsu;
             var statusLabel = totalBlocks > 5
-              ? '（1つ多すぎ！弱い組を落とそう）'
-              : (totalBlocks === 5 ? '（理想の5ブロック！）' : '');
+              ? '（1つ多いため狭い組を整理します）'
+              : (totalBlocks === 5 ? '（5ブロック）' : '');
             els.tutorialBlockCounter.textContent =
-              '🧱 完成 ' + cSets + ' ＋ あと1枚/ペア ' + (cPairs + cTaatsu) + ' ＝ 計 ' + totalBlocks + 'ブロック' + statusLabel;
+              '完成 ' + cSets + ' ＋ あと1枚/ペア ' + (cPairs + cTaatsu) + ' ＝ 計 ' + totalBlocks + 'ブロック' + statusLabel;
             els.tutorialBlockCounter.className = 'tutorial-block-counter' + (totalBlocks > 5 ? ' is-over' : (totalBlocks === 5 ? ' is-ideal' : ''));
           } else {
             els.tutorialBlockCounter.classList.add('hidden');
@@ -1757,7 +1757,7 @@
         // 誤選択フィードバック吹き出し
         if (els.tutorialFeedbackBox) {
           if (tutorialFeedbackMessage) {
-            els.tutorialFeedbackBox.textContent = '💡 ' + tutorialFeedbackMessage;
+            els.tutorialFeedbackBox.textContent = tutorialFeedbackMessage;
             els.tutorialFeedbackBox.classList.remove('hidden');
           } else {
             els.tutorialFeedbackBox.classList.add('hidden');
@@ -2093,7 +2093,7 @@
           Sound.playError();
           tutorialFeedbackMessage = typeof g.getWrongTileFeedback === 'function'
             ? g.getWrongTileFeedback(tileObj, lastSnapshot)
-            : 'それを切ると手牌の形が崩れてしまいます。別の牌を探してみよう！';
+            : 'それを切ると手牌の形が崩れます。別の牌を選んでください。';
           renderState(lastSnapshot);
           return;
         }
@@ -2119,7 +2119,7 @@
             Sound.playError();
             tutorialFeedbackMessage = typeof g.getWrongActionFeedback === 'function'
               ? g.getWrongActionFeedback(actionName, lastSnapshot)
-              : 'ここでは別の行動がおすすめです！上のガイドを確認してみよう。';
+              : 'ここでは別の行動を選んでください。上のガイドを確認してください。';
             renderState(lastSnapshot);
             return;
           }
@@ -2352,13 +2352,13 @@
       }
 
       if (info.shanten === -1) {
-        els.shantenBadge.textContent = 'アガリ形！';
+        els.shantenBadge.textContent = 'アガリ形';
         els.shantenBadge.className = 'shanten-badge is-agari';
       } else if (info.shanten === 0) {
         var waitText = info.waitingTiles.length > 0
           ? '（待ち: ' + info.waitingTiles.map(function (c) { return Tiles.getTileType(c).name; }).join('・') + '）'
           : '';
-        els.shantenBadge.textContent = 'テンパイ！' + waitText;
+        els.shantenBadge.textContent = 'テンパイ' + waitText;
         els.shantenBadge.className = 'shanten-badge is-tenpai';
       } else {
         els.shantenBadge.textContent = info.shanten + 'シャンテン';
@@ -2428,16 +2428,16 @@
 
         if (info.shanten === -1) {
           els.assistProgress.textContent = snap.humanActions.canTsumo
-            ? '🎉 アガリ形完成！「ツモ」でアガれます'
-            : '⚠️ 形は揃っていますが役なしです';
+            ? 'アガリ形です。「ツモ」でアガれます。'
+            : '形は揃っていますが役なしです。';
         } else if (info.shanten === 0) {
           els.assistProgress.textContent = isThirteen
-            ? '🎯 テンパイ！（あと1枚でアガリ）'
-            : '🎯 テンパイ圏内！切る牌を選ぶとテンパイ';
+            ? 'テンパイ（あと1枚でアガリ）'
+            : 'テンパイ圏内（切る牌を選ぶとテンパイ）';
         } else if (info.shanten === 1) {
-          els.assistProgress.textContent = '📈 イーシャンテン（あと1枚でテンパイ）';
+          els.assistProgress.textContent = 'イーシャンテン（あと1枚でテンパイ）';
         } else {
-          els.assistProgress.textContent = '🧭 あと ' + info.shanten + ' 枚でテンパイ';
+          els.assistProgress.textContent = 'あと ' + info.shanten + ' 枚でテンパイ';
         }
 
         // 待ち牌 + 成立役一覧
@@ -2470,7 +2470,7 @@
             textWrap.className = 'wait-chip-info';
             textWrap.innerHTML =
               '<span class="wait-chip-name">' + escapeHtml(wa.def.name) + '</span>' +
-              '<span class="wait-chip-yaku" title="飜（ハン）＝役の強さポイント。増えるほど高得点！">' + escapeHtml(yakuSummary) + '</span>';
+              '<span class="wait-chip-yaku" title="飜（ハン）＝役の強さポイント。増えるほど高得点になります">' + escapeHtml(yakuSummary) + '</span>';
             chip.appendChild(textWrap);
             els.assistWaits.appendChild(chip);
           }
@@ -2487,7 +2487,7 @@
         hasHint = true;
         els.assistHintBox.classList.remove('hidden');
         els.assistHintBox.innerHTML =
-          '<span><strong>💡 ヒント：</strong>' + escapeHtml(activeHint.reason) + '</span>';
+          '<span><strong>ヒント：</strong>' + escapeHtml(activeHint.reason) + '</span>';
         var closeHintBtn = document.createElement('button');
         closeHintBtn.type = 'button';
         closeHintBtn.className = 'mini-close-btn';
@@ -2515,18 +2515,18 @@
           if (!anyTsumoYaku) {
             alerts.push({
               level: 'danger',
-              text: '⚠️ 役なしテンパイ：ツモでもロンでもアガれません。断么九（2〜8）や役牌を狙いましょう。'
+              text: '役なしテンパイです。断么九（2〜8の牌）や役牌など、役が付く形を目指してください。'
             });
           } else if (!anyRonYaku && !human.isRiichi) {
             alerts.push({
               level: 'warn',
-              text: '⚠️ ロン役なし：リーチをかけるか、ツモ和了・断么九・役牌を狙いましょう。'
+              text: 'ロンできる役がありません。リーチをかけるか、ツモ和了・断么九・役牌を狙います。'
             });
           }
         } else if (snap.phase === 'WAIT_HUMAN_DISCARD' && info.shanten === -1 && !snap.humanActions.canTsumo) {
           alerts.push({
             level: 'danger',
-            text: '⚠️ 役なしのアガリ形です。基本10役ができる形へ組み替えましょう。'
+            text: '形は揃っていますが役なしです。役が付く形へ組み替えてください。'
           });
         }
 
@@ -2542,11 +2542,11 @@
             var fTileNames = fDetail.furitenTiles.map(function (c) { return Tiles.getTileType(c).name; }).join('・');
             var fMsg;
             if (fDetail.isDiscardFuriten) {
-              fMsg = '⚠️ フリテン（捨て牌）：待ち牌「' + fTileNames + '」を捨てているためロン不可。ツモならアガれます！';
+              fMsg = 'フリテン（捨て牌）：待ち牌「' + fTileNames + '」を捨てているためロンできません。ツモならアガれます。';
             } else if (fDetail.isRiichiFuriten) {
-              fMsg = '⚠️ フリテン（リーチ後見逃し）：ロン不可。自分のツモならアガれます！';
+              fMsg = 'フリテン（リーチ後見逃し）：ロンできません。自分のツモならアガれます。';
             } else {
-              fMsg = '⚠️ フリテン（同巡）：次の自分のツモまでロン不可。ツモならアガれます！';
+              fMsg = 'フリテン（同巡）：次の自分のツモまでロンできません。ツモならアガれます。';
             }
             alerts.push({ level: 'danger', text: fMsg });
           }
@@ -2555,8 +2555,8 @@
         if (snap.phase === 'WAIT_HUMAN_CALL' && (snap.humanActions.canPon || snap.humanActions.canChi || snap.humanActions.canDaiminkan)) {
           var isMenzenNow = human.melds.every(function (m) { return m.open === false; });
           var callNote = isMenzenNow
-            ? '💡 鳴き注意：ポン・チー・大明槓するとリーチ・平和・一盃口・門前ツモができなくなります。'
-            : '💡 鳴き済み：役牌・断么九・対々和・混一色・清一色など鳴きOKの役を狙いましょう。';
+            ? '注意：鳴くとリーチ・平和・一盃口・門前ツモが使えなくなります。'
+            : '鳴き済みです。役牌・断么九・対々和・混一色・清一色など鳴き可能な役を狙います。';
           alerts.push({ level: 'info', text: callNote });
         }
 
@@ -2823,7 +2823,7 @@
 
       var tip = document.createElement('p');
       tip.className = 'dict-section-tip';
-      tip.textContent = '💡 ' + g.tip;
+      tip.textContent = g.tip;
       card.appendChild(tip);
 
       return card;
@@ -2859,7 +2859,7 @@
 
       var tip = document.createElement('p');
       tip.className = 'dict-section-tip';
-      tip.textContent = '💡 ' + s.tip;
+      tip.textContent = s.tip;
       card.appendChild(tip);
 
       return card;
@@ -2888,7 +2888,7 @@
       }
       var arrow = document.createElement('span');
       arrow.className = 'dict-wait-arrow';
-      arrow.textContent = '➡ 待ち：';
+      arrow.textContent = '→ 待ち：';
       tilesRow.appendChild(arrow);
       for (var j = 0; j < w.waitTiles.length; j++) {
         tilesRow.appendChild(createDictInlineTile(w.waitTiles[j], 'sm'));
@@ -2902,7 +2902,7 @@
 
       var tip = document.createElement('p');
       tip.className = 'dict-section-tip';
-      tip.textContent = '💡 ' + w.tip;
+      tip.textContent = w.tip;
       card.appendChild(tip);
 
       return card;
@@ -2932,7 +2932,7 @@
       if (tm.tip) {
         var tip = document.createElement('p');
         tip.className = 'dict-section-tip';
-        tip.textContent = '💡 実戦ワンポイント：' + tm.tip;
+        tip.textContent = 'ポイント：' + tm.tip;
         card.appendChild(tip);
       }
 
@@ -2943,7 +2943,7 @@
       var summary = document.createElement('div');
       summary.className = 'dict-summary-banner';
       summary.innerHTML =
-        '<strong>🀄 麻雀牌の全体像：全34種 × 各4枚 ＝ 合計136枚</strong>（数牌 27種108枚 ＋ 字牌 7種28枚）。このうち各色の5を1枚ずつ「赤5（赤ドラ）」にしています。';
+        '<strong>麻雀牌の全体像：全34種 × 各4枚 ＝ 合計136枚</strong>（数牌 27種108枚 ＋ 字牌 7種28枚）。各色の5のうち1枚ずつが赤5（赤ドラ）です。';
       root.appendChild(summary);
 
       // 数字1〜9の読み方早見表
@@ -2951,7 +2951,7 @@
       numBox.className = 'dict-numbers-box';
       var numHead = document.createElement('div');
       numHead.className = 'dict-numbers-head';
-      numHead.textContent = '🔢 数字（1〜9）の読み方早見表：「数字の読み＋マン／ピン／ソー」で数牌27種がすべて読めます！';
+      numHead.textContent = '数字（1〜9）の読み方早見表：「数字の読み＋マン／ピン／ソー」で数牌27種をすべて読めます。';
       numBox.appendChild(numHead);
 
       var numGrid = document.createElement('div');
@@ -3003,7 +3003,7 @@
         if (sec.tip) {
           var tip = document.createElement('p');
           tip.className = 'dict-section-tip';
-          tip.textContent = '💡 ' + sec.tip;
+          tip.textContent = sec.tip;
           card.appendChild(tip);
         }
 
@@ -3015,7 +3015,7 @@
       var intro = document.createElement('div');
       intro.className = 'dict-summary-banner';
       intro.innerHTML =
-        '<strong>🗂 牌のグループ分け（5分類）</strong>：役（タンヤオ・チャンタ・国士無双など）や捨て牌の優先順位を理解するための基本分類です。';
+        '<strong>牌のグループ分け（5分類）</strong>：役（タンヤオ・チャンタ・国士無双など）や捨て牌の順番を理解するための分類です。';
       root.appendChild(intro);
 
       var list = document.createElement('div');
@@ -3029,7 +3029,7 @@
     function renderDictionaryShapesTab(root) {
       var h1 = document.createElement('h3');
       h1.className = 'dict-group-heading';
-      h1.textContent = '🧩 面子（メンツ）・雀頭・搭子の名前（基本5種）';
+      h1.textContent = '面子（メンツ）・雀頭・搭子の名前（基本5種）';
       root.appendChild(h1);
 
       var meldList = document.createElement('div');
@@ -3041,7 +3041,7 @@
 
       var h2 = document.createElement('h3');
       h2.className = 'dict-group-heading';
-      h2.textContent = '🎯 テンパイ時の「5つの待ちの形」（強さ比較）';
+      h2.textContent = 'テンパイ時の「5つの待ちの形」（広さの比較）';
       root.appendChild(h2);
 
       var waitList = document.createElement('div');
@@ -3054,7 +3054,7 @@
       if (Dictionary.COMPLEX_WAIT_SHAPES && Dictionary.COMPLEX_WAIT_SHAPES.length > 0) {
         var h3 = document.createElement('h3');
         h3.className = 'dict-group-heading';
-        h3.textContent = '🔥 よく出る「複数待ち（多面待ち）」のコツ（厳選4例）';
+        h3.textContent = 'よく出る複数待ちのコツ（4例）';
         root.appendChild(h3);
 
         var complexList = document.createElement('div');
@@ -3070,7 +3070,7 @@
       var intro = document.createElement('div');
       intro.className = 'dict-summary-banner';
       intro.innerHTML =
-        '<strong>📚 基本ルール・実戦用語ミニ辞典（全' + Dictionary.GLOSSARY_TERMS.length + '語）</strong>：上の検索バーから「ひらがな・カタカナ・漢字」でいつでも絞り込めます。';
+        '<strong>基本ルール・実戦用語（全' + Dictionary.GLOSSARY_TERMS.length + '語）</strong>：上の検索欄からひらがな・カタカナ・漢字で絞り込めます。';
       root.appendChild(intro);
 
       var list = document.createElement('div');
@@ -3093,7 +3093,7 @@
 
       var summary = document.createElement('div');
       summary.className = 'dict-summary-banner';
-      summary.appendChild(document.createTextNode('🔍 「'));
+      summary.appendChild(document.createTextNode('「'));
       var qStrong = document.createElement('strong');
       qStrong.textContent = query;
       summary.appendChild(qStrong);
@@ -3101,13 +3101,13 @@
       var countStrong = document.createElement('strong');
       countStrong.textContent = res.total + '件';
       summary.appendChild(countStrong);
-      summary.appendChild(document.createTextNode('ヒットしました。'));
+      summary.appendChild(document.createTextNode('が見つかりました。'));
       root.appendChild(summary);
 
       if (res.tiles.length > 0) {
         var hT = document.createElement('h3');
         hT.className = 'dict-group-heading';
-        hT.textContent = '🀄 該当する牌（' + res.tiles.length + '件）';
+        hT.textContent = '該当する牌（' + res.tiles.length + '件）';
         root.appendChild(hT);
         var tileGrid = document.createElement('div');
         tileGrid.className = 'dict-tile-grid';
@@ -3120,7 +3120,7 @@
       if (res.waits.length > 0) {
         var hW = document.createElement('h3');
         hW.className = 'dict-group-heading';
-        hW.textContent = '🎯 該当する待ちの形（' + res.waits.length + '件）';
+        hW.textContent = '該当する待ちの形（' + res.waits.length + '件）';
         root.appendChild(hW);
         var wList = document.createElement('div');
         wList.className = 'dict-cards-list';
@@ -3133,7 +3133,7 @@
       if (res.shapes.length > 0) {
         var hS = document.createElement('h3');
         hS.className = 'dict-group-heading';
-        hS.textContent = '🧩 該当する形・面子（' + res.shapes.length + '件）';
+        hS.textContent = '該当する形・面子（' + res.shapes.length + '件）';
         root.appendChild(hS);
         var sList = document.createElement('div');
         sList.className = 'dict-cards-list';
@@ -3146,7 +3146,7 @@
       if (res.groups.length > 0) {
         var hG = document.createElement('h3');
         hG.className = 'dict-group-heading';
-        hG.textContent = '🗂 該当する牌の分類（' + res.groups.length + '件）';
+        hG.textContent = '該当する牌の分類（' + res.groups.length + '件）';
         root.appendChild(hG);
         var gList = document.createElement('div');
         gList.className = 'dict-cards-list';
@@ -3159,7 +3159,7 @@
       if (res.terms.length > 0) {
         var hTm = document.createElement('h3');
         hTm.className = 'dict-group-heading';
-        hTm.textContent = '📚 該当するルール・用語（' + res.terms.length + '件）';
+        hTm.textContent = '該当するルール・用語（' + res.terms.length + '件）';
         root.appendChild(hTm);
         var tmList = document.createElement('div');
         tmList.className = 'dict-cards-list';
@@ -3282,7 +3282,7 @@
         var who = snap.players[snap.lastDiscard.seat].name;
         var tileName = snap.lastDiscard.tile.name;
         els.callContextBadge.innerHTML =
-          '<span>⚡ ' + escapeHtml(who) + ' の［' + escapeHtml(tileName) + '］に反応できます</span>' +
+          '<span>' + escapeHtml(who) + ' の［' + escapeHtml(tileName) + '］に反応できます</span>' +
           (showChi ? '<span class="call-chi-tip">← 左の人（上家）の牌だけチーできます</span>' : '');
         els.callContextBadge.classList.remove('hidden');
       } else {
@@ -3477,7 +3477,7 @@
           ? ev.rankName
           : (ev.fu + '符 ' + ev.totalHan + '飜' + (ev.limitName ? '・' + ev.limitName : ''));
 
-        var hanTipLabel = ev.isYakuman ? '（最高ランク役！）' : '（役ポイント合計）';
+        var hanTipLabel = ev.isYakuman ? '（最高ランクの役）' : '（役ポイント合計）';
         els.resultScoreSummary.innerHTML =
           '<span class="summary-han-wrap" title="飜（ハン）＝役の強さポイント。数が増えるほど高得点になります">' +
             '<span class="summary-han">' + escapeHtml(hanFuText) + '</span>' +
@@ -3573,12 +3573,12 @@
           els.resultScenarioBanner.textContent = currentTutorial.clearBannerText
             ? currentTutorial.clearBannerText
             : (hasNextStep
-              ? '🎉 ' + currentTutorial.title + ' クリア！次のステップへ進みましょう！'
-              : '🎓 雀魂デビュー準備OK！全8ステップの「基本の型」をマスターしました！');
+              ? currentTutorial.title + ' をクリアしました。次のステップへ進みます。'
+              : '全8ステップを完了しました。');
 
           if (currentTutorial.isGraduationExam) {
-            els.btnNextRound.textContent = '🀄 CPU東風戦に挑戦！';
-            els.btnSwitchMode.textContent = '🔥 CPU半荘戦に挑戦！';
+            els.btnNextRound.textContent = 'CPU東風戦へ進む';
+            els.btnSwitchMode.textContent = 'CPU半荘戦へ進む';
           } else {
             els.btnNextRound.textContent = hasNextStep
               ? '次のステップへ（Step ' + (currentTutorial.stepNumber + 1) + '）'
@@ -3598,7 +3598,7 @@
           }
         } else {
           els.resultScenarioBanner.className = 'scenario-outcome-banner is-retry';
-          els.resultScenarioBanner.textContent = 'もう一度 ' + currentTutorial.title + ' に挑戦しましょう！';
+          els.resultScenarioBanner.textContent = currentTutorial.title + ' をもう一度やり直してください。';
           els.btnNextRound.textContent = 'もう一度やり直す';
           els.btnSwitchMode.textContent = 'このステップをやり直す';
         }
@@ -3608,12 +3608,12 @@
         if (chCleared) {
           Scenarios.markChallengeCleared(currentChallenge.id);
           els.resultScenarioBanner.className = 'scenario-outcome-banner is-clear';
-          els.resultScenarioBanner.textContent = '🏆 チャレンジクリア！「' + currentChallenge.name + '」でアガりました（クリアバッジ獲得！）';
+          els.resultScenarioBanner.textContent = 'クリア：「' + currentChallenge.name + '」でアガりました。';
         } else {
           els.resultScenarioBanner.className = 'scenario-outcome-banner is-retry';
           els.resultScenarioBanner.textContent = res.winnerSeat === 0
-            ? '惜しい！アガれましたが「' + currentChallenge.name + '」が含まれていませんでした。もう一度挑戦しましょう！'
-            : '今回は「' + currentChallenge.name + '」を達成できませんでした。チェックリストを見ながら再挑戦しましょう！';
+            ? 'アガりましたが「' + currentChallenge.name + '」が含まれていませんでした。もう一度お試しください。'
+            : '「' + currentChallenge.name + '」を達成できませんでした。条件を見ながら再度お試しください。';
         }
         els.btnNextRound.textContent = 'もう一度挑戦';
         els.btnSwitchMode.textContent = '別の役を選ぶ';
@@ -3681,8 +3681,8 @@
       }
 
       var groups = [
-        { key: 'basic', title: '【基礎編】アガリの仕組みと基本ルール（Step 1〜4）', isMs: false },
-        { key: 'mahjongsoul', title: '【雀魂移行編】実戦で勝つ・負けないための型（Step 5〜8）', isMs: true }
+        { key: 'basic', title: '基礎編：アガリの仕組みと基本ルール（Step 1〜4）', isMs: false },
+        { key: 'mahjongsoul', title: '実戦編：手牌の整理と守備の基本（Step 5〜8）', isMs: true }
       ];
 
       els.homeTutorialSteps.innerHTML = '';

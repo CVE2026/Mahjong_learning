@@ -18,25 +18,25 @@
           <span class="brand-logo home-logo" aria-hidden="true">中</span>
           <div>
             <h1 class="home-title">麻雀ラーニング</h1>
-            <p class="home-lead">未経験から遊びながら基本ルール・進行・10役を覚える学習ゲーム</p>
-            <p class="home-step-guide">はじめての方へ：①麻雀辞書で牌をチラ見 → ②チュートリアル全8ステップ → ③CPU対戦</p>
+            <p class="home-lead">未経験から麻雀の基本ルール・進行・役を学ぶ練習ゲーム</p>
+            <p class="home-step-guide">はじめての方へ：①麻雀辞書で牌を確認 → ②チュートリアル全8ステップ → ③CPU対戦</p>
           </div>
         </div>
         <div class="home-progress-strip">
           <span class="progress-pill" id="home-tutorial-progress">チュートリアル：0 / 8 クリア</span>
-          <span class="progress-pill hidden is-graduated" id="home-graduation-badge">🎓 雀魂デビュー準備OK！</span>
+          <span class="progress-pill hidden is-graduated" id="home-graduation-badge">全8ステップ完了</span>
           <span class="progress-pill" id="home-challenge-progress">基本役チャレンジ：0 / 10 クリア</span>
           <button type="button" class="ctrl-btn sound-toggle-btn" id="btn-sound-home">🔊 音ON</button>
         </div>
       </header>
 
       <div class="home-cards-grid">
-        <!-- モードA: ステップ学習チュートリアル（基礎編4＋雀魂移行編4＝全8ステップ） -->
+        <!-- モードA: ステップ学習チュートリアル（基礎編4＋実戦編4＝全8ステップ） -->
         <section class="home-card home-card-tutorial">
           <div class="home-card-head">
-            <span class="home-card-badge badge-sky">モードA・未経験から雀魂デビューまで</span>
+            <span class="home-card-badge badge-sky">モードA・基礎から実戦まで</span>
             <h2>ステップ学習チュートリアル（全8ステップ）</h2>
-            <p>【基礎編】でアガリの仕組みを、【雀魂移行編】で5ブロック理論・ベタオリ守備など実戦の型を体得します。</p>
+            <p>基礎編でアガリの仕組みを学び、実戦編で手牌の整理や守備の基本を練習します。</p>
             <div class="tut-progress-bar-wrap" aria-hidden="true">
               <div class="tut-progress-bar-fill" id="home-tutorial-progress-bar"></div>
             </div>
@@ -47,12 +47,12 @@
         <!-- モードB: 基本役チャレンジ -->
         <section class="home-card home-card-challenge">
           <div class="home-card-head">
-            <span class="home-card-badge badge-gold">モードB・役を実践で覚える</span>
+            <span class="home-card-badge badge-gold">モードB・役を練習する</span>
             <h2>基本役チャレンジ（全10役）</h2>
-            <p>挑戦したい役を選ぶと狙いやすい配牌からスタート。成立条件チェックリストを見ながらクリアを目指しましょう。</p>
+            <p>選んだ役を狙いやすい配牌から開始します。条件チェックリストを見ながらアガリを目指します。</p>
           </div>
           <div class="home-card-actions">
-            <button type="button" class="home-cta-btn cta-gold" id="btn-open-challenges">🏆 挑戦する役を選ぶ（10役）</button>
+            <button type="button" class="home-cta-btn cta-gold" id="btn-open-challenges">挑戦する役を選ぶ（10役）</button>
           </div>
         </section>
 
@@ -61,12 +61,12 @@
           <div class="home-card-head">
             <span class="home-card-badge badge-emerald">実戦モード</span>
             <h2>アシスト付きCPU対戦</h2>
-            <p>補助ラベル・待ち牌ガイド・おすすめヒントを使いながら、CPU 3名と本格的な4人麻雀を対局します。</p>
+            <p>牌ラベル・待ち牌ガイド・打牌ヒントを使いながら、CPU 3名と4人麻雀を対局します。</p>
           </div>
           <div class="home-card-actions home-card-actions-row">
-            <button type="button" class="home-cta-btn cta-emerald" id="btn-home-one-hand">🎮 1局戦</button>
-            <button type="button" class="home-cta-btn cta-outline" id="btn-home-tonpu">🀄 東風戦</button>
-            <button type="button" class="home-cta-btn cta-outline" id="btn-home-hanchan">🔥 半荘戦</button>
+            <button type="button" class="home-cta-btn cta-emerald" id="btn-home-one-hand">1局戦</button>
+            <button type="button" class="home-cta-btn cta-outline" id="btn-home-tonpu">東風戦</button>
+            <button type="button" class="home-cta-btn cta-outline" id="btn-home-hanchan">半荘戦</button>
           </div>
         </section>
 
@@ -74,8 +74,8 @@
         <section class="home-card home-card-yaku">
           <div class="home-card-head">
             <span class="home-card-badge badge-purple">リファレンス</span>
-            <h2>麻雀辞書 ＆ 役図鑑</h2>
-            <p>全34種の牌の読み方・グループ分け・待ちの形・実戦用語（検索対応）と、全標準役＆役満図鑑をいつでも調べられます。</p>
+            <h2>麻雀辞書・役図鑑</h2>
+            <p>全34種の牌の読み方・分類・待ちの形・基本用語（検索対応）と、役の一覧を確認できます。</p>
           </div>
           <div class="home-card-actions home-card-actions-row">
             <button type="button" class="home-cta-btn cta-sky" id="btn-home-dictionary">📘 麻雀辞書（牌・用語）</button>
@@ -121,7 +121,7 @@
     <!-- 初心者アシスト ON/OFF トグルバー（コンパクト1行固定） -->
     <aside class="assist-bar" aria-label="初心者アシスト設定">
       <div class="assist-bar-inner">
-        <span class="assist-bar-title">🎓 アシスト</span>
+        <span class="assist-bar-title">アシスト</span>
         <div class="assist-toggles">
           <label class="toggle-chip">
             <input type="checkbox" id="toggle-assist-labels" checked>
@@ -140,7 +140,7 @@
             <span>セット色分け</span>
           </label>
         </div>
-        <button type="button" class="hint-trigger-btn" id="btn-hint" disabled>💡 おすすめ打牌ヒント</button>
+        <button type="button" class="hint-trigger-btn" id="btn-hint" disabled>おすすめ打牌ヒント</button>
       </div>
     </aside>
 
@@ -164,7 +164,7 @@
           <section class="floating-card challenge-banner hidden" id="challenge-banner" aria-label="役チャレンジ条件">
             <div class="challenge-target-row">
               <div class="challenge-target-info">
-                <span class="challenge-badge">🏆 狙う役</span>
+                <span class="challenge-badge">狙う役</span>
                 <strong class="challenge-target-name" id="challenge-target-name">断么九</strong>
                 <span class="challenge-target-han" id="challenge-target-han">1飜</span>
               </div>
@@ -343,7 +343,7 @@
         </div>
 
         <!-- 和了・流局ワンクッション演出中のスキップ案内（クリックで即リザルト表示） -->
-        <button type="button" class="reveal-skip-hint hidden" id="reveal-skip-hint">▶ クリックで結果を表示</button>
+        <button type="button" class="reveal-skip-hint hidden" id="reveal-skip-hint">クリックで結果を表示</button>
 
         <!-- 右下フローティング：雀魂風 動的アクションボタン（完全オーバーレイ・盤面シフト0px） -->
         <div class="action-popup-wrap hidden" id="action-popup-wrap" role="region" aria-label="実行可能なアクション">
@@ -403,7 +403,7 @@
 
         <!-- チュートリアル完了まとめ（このステップで覚えたこと） -->
         <div class="result-section takeaways-section hidden" id="result-takeaways-section">
-          <div class="section-label">📝 このステップで覚えたこと</div>
+          <div class="section-label">このステップの要点</div>
           <ul class="takeaways-list" id="result-takeaways-list"></ul>
         </div>
 
@@ -420,7 +420,7 @@
           <div class="result-dora-strip hidden" id="result-dora-strip"></div>
           <div class="ura-dora-row hidden" id="result-ura-dora-row"></div>
           <div class="score-summary-bar" id="result-score-summary"></div>
-          <div class="result-han-fu-note" id="result-han-fu-note">※「飜（ハン）」が多いほど高得点！細かい「符（フ）」は最初は覚えなくてOK</div>
+          <div class="result-han-fu-note" id="result-han-fu-note">※「飜（ハン）」が多いほど高得点になります。細かい「符（フ）」は最初は覚えなくて問題ありません。</div>
         </div>
 
         <!-- 流局時のテンパイ状況 -->
@@ -465,9 +465,9 @@
     <div class="modal-card yaku-modal-card">
       <div class="modal-header yaku-modal-header">
         <div>
-          <div class="modal-round-tag">雀魂準拠 役ガイド</div>
+          <div class="modal-round-tag">役ガイド</div>
           <h2 class="modal-title" id="yaku-modal-title">麻雀 役図鑑（基本10役・全役・役満）</h2>
-          <p class="modal-subtitle">初心者は「基本10役」から覚えるのがおすすめ。タブ切替で全標準役・役満12種も確認できます。</p>
+          <p class="modal-subtitle">最初は「基本10役」から覚えるのがおすすめです。タブ切替で全役・役満も確認できます。</p>
         </div>
         <div class="modal-head-actions">
           <button type="button" class="modal-switch-btn" id="btn-switch-to-dict">📘 麻雀辞書へ</button>
@@ -476,7 +476,7 @@
       </div>
 
       <div class="yaku-filter-bar" role="tablist" aria-label="役の絞り込み">
-        <button type="button" class="yaku-filter-btn active" data-filter="basic">基本10役（初心者おすすめ）</button>
+        <button type="button" class="yaku-filter-btn active" data-filter="basic">基本10役（初心者向け）</button>
         <button type="button" class="yaku-filter-btn" data-filter="menzen">門前限定（基本5役）</button>
         <button type="button" class="yaku-filter-btn" data-filter="open">鳴きOK（基本5役）</button>
         <button type="button" class="yaku-filter-btn" data-filter="all_standard">全役一覧（1〜6飜）</button>
@@ -485,17 +485,17 @@
 
       <div class="modal-body yaku-modal-body">
         <div class="yaku-han-guide">
-          <strong>💡 飜（ハン）＝ 役の強さポイント。</strong>数が増えるほど高得点！（目安：1飜 約1,000点 → 3飜 約4,000点 → 5飜 満貫8,000点）
+          <strong>飜（ハン）＝ 役の強さポイント。</strong>数が増えるほど高得点になります（目安：1飜 約1,000点 → 3飜 約4,000点 → 5飜 満貫8,000点）。
         </div>
         <div class="yaku-cards-grid" id="yaku-cards-grid"></div>
         <div class="yaku-dora-note">
-          <strong>💡 ドラについて：</strong>
-          ドラは持っている枚数ぶん飜数が加算（1枚につき+1飜）されますが、<strong>ドラだけでは「役なし」となりアガれません</strong>。まずは立直・断么九・役牌などを作りやすい役と組み合わせましょう！
+          <strong>ドラについて：</strong>
+          ドラは持っている枚数ぶん飜数が加算（1枚につき+1飜）されますが、<strong>ドラだけでは「役なし」となりアガれません</strong>。立直・断么九・役牌などの役と組み合わせて使います。
         </div>
       </div>
 
       <div class="modal-footer">
-        <button type="button" class="modal-btn modal-btn-primary" id="btn-close-yaku">対局に戻る</button>
+        <button type="button" class="modal-btn modal-btn-primary" id="btn-close-yaku">閉じる</button>
       </div>
     </div>
   </div>
@@ -505,9 +505,9 @@
     <div class="modal-card yaku-modal-card">
       <div class="modal-header yaku-modal-header">
         <div>
-          <div class="modal-round-tag">モードB・役を覚える</div>
+          <div class="modal-round-tag">モードB・役を練習する</div>
           <h2 class="modal-title" id="challenge-modal-title">基本役チャレンジ（全10役）</h2>
-          <p class="modal-subtitle">挑戦したい役を選んでミニ実践スタート！成立させてアガるとクリアバッジが付きます。</p>
+          <p class="modal-subtitle">挑戦する役を選んで練習を開始します。成立させてアガるとクリア記録が付きます。</p>
         </div>
         <button type="button" class="modal-close-btn" id="btn-close-challenge-top" aria-label="閉じる">×</button>
       </div>
@@ -527,7 +527,7 @@
     <div class="modal-card briefing-modal-card">
       <div class="modal-header briefing-modal-header">
         <div class="modal-round-tag" id="briefing-category-tag">基礎編・Step 1 / 8</div>
-        <h2 class="modal-title" id="briefing-modal-title">Step 1：ゴールを知ろう</h2>
+        <h2 class="modal-title" id="briefing-modal-title">Step 1：基本の形（4セット＋1ペア）</h2>
         <p class="modal-subtitle" id="briefing-headline"></p>
       </div>
       <div class="modal-body briefing-modal-body">
@@ -536,7 +536,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="modal-btn modal-btn-secondary" id="btn-briefing-home">ホームへ戻る</button>
-        <button type="button" class="modal-btn modal-btn-primary" id="btn-briefing-start">▶ 実践スタート！</button>
+        <button type="button" class="modal-btn modal-btn-primary" id="btn-briefing-start">実践を開始する</button>
       </div>
     </div>
   </div>
@@ -545,15 +545,15 @@
   <div class="modal-backdrop hidden" id="tutorial-insight-modal" role="dialog" aria-modal="true" aria-labelledby="insight-modal-title">
     <div class="modal-card insight-modal-card">
       <div class="modal-header insight-modal-header">
-        <div class="modal-round-tag" id="insight-modal-tag">重要体験！</div>
-        <h2 class="modal-title" id="insight-modal-title">待ち牌が出たのにアガれませんでした！</h2>
+        <div class="modal-round-tag" id="insight-modal-tag">ポイント確認</div>
+        <h2 class="modal-title" id="insight-modal-title">待ち牌が出ましたがアガれませんでした</h2>
         <p class="modal-subtitle" id="insight-modal-subtitle"></p>
       </div>
       <div class="modal-body">
         <div class="insight-body-box" id="insight-modal-body"></div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="modal-btn modal-btn-primary" id="btn-insight-rewind">⏪ 鳴く前に戻ってリベンジする！</button>
+        <button type="button" class="modal-btn modal-btn-primary" id="btn-insight-rewind">鳴く前に戻ってやり直す</button>
       </div>
     </div>
   </div>
@@ -563,9 +563,9 @@
     <div class="modal-card dict-modal-card">
       <div class="modal-header yaku-modal-header dict-modal-header">
         <div>
-          <div class="modal-round-tag">ビジュアル入門リファレンス</div>
+          <div class="modal-round-tag">入門リファレンス</div>
           <h2 class="modal-title" id="dict-modal-title">📘 麻雀辞書（牌の読み方・ルール用語）</h2>
-          <p class="modal-subtitle">牌をクリックすると詳しい読み方・分類・次のドラ牌を確認できます。</p>
+          <p class="modal-subtitle">牌をクリックすると、読み方・分類・次のドラ牌を確認できます。</p>
         </div>
         <div class="modal-head-actions">
           <button type="button" class="modal-switch-btn" id="btn-switch-to-yaku">📖 役図鑑へ</button>
@@ -577,14 +577,14 @@
       <div class="dict-toolbar">
         <div class="dict-search-wrap">
           <span class="dict-search-icon" aria-hidden="true">🔍</span>
-          <input type="text" class="dict-search-input" id="dict-search-input" placeholder="キーワード検索（例：いーそー、りゃんめん、ふりてん、赤、ドラ…）" autocomplete="off">
+          <input type="text" class="dict-search-input" id="dict-search-input" placeholder="キーワード検索（例：いーそー、りゃんめん、ふりてん、赤、ドラ）" autocomplete="off">
           <button type="button" class="dict-search-clear hidden" id="btn-dict-search-clear" aria-label="検索をクリア">×</button>
         </div>
         <div class="dict-tabs" role="tablist" aria-label="辞書カテゴリ">
-          <button type="button" class="dict-tab-btn active" data-tab="tiles">🀄 牌の種類と読み方</button>
-          <button type="button" class="dict-tab-btn" data-tab="groups">🗂 牌のグループ分け</button>
-          <button type="button" class="dict-tab-btn" data-tab="shapes">🧩 形・面子・待ち</button>
-          <button type="button" class="dict-tab-btn" data-tab="terms">📚 ルール・実戦用語</button>
+          <button type="button" class="dict-tab-btn active" data-tab="tiles">牌の種類と読み方</button>
+          <button type="button" class="dict-tab-btn" data-tab="groups">牌のグループ分け</button>
+          <button type="button" class="dict-tab-btn" data-tab="shapes">形・面子・待ち</button>
+          <button type="button" class="dict-tab-btn" data-tab="terms">ルール・実戦用語</button>
         </div>
       </div>
 
@@ -592,7 +592,7 @@
 
       <!-- 牌クリック詳細ミニバー -->
       <div class="dict-tile-inspector" id="dict-tile-inspector" aria-live="polite">
-        <span class="dict-inspector-hint">💡 辞書内の牌をクリックすると、ここに「正式名・読み方・分類・次のドラ牌」が表示されます。</span>
+        <span class="dict-inspector-hint">辞書内の牌をクリックすると、正式名・読み方・分類・次のドラ牌が表示されます。</span>
       </div>
 
       <div class="modal-footer">
