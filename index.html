@@ -590,13 +590,11 @@
 
       <div class="modal-body dict-modal-body" id="dict-content-root"></div>
 
-      <!-- 牌クリック詳細ミニバー -->
-      <div class="dict-tile-inspector" id="dict-tile-inspector" aria-live="polite">
-        <span class="dict-inspector-hint">辞書内の牌をクリックすると、正式名・読み方・分類・次のドラ牌が表示されます。</span>
-      </div>
+      <!-- 牌クリック詳細パネル（牌選択時のみ表示・専用閉じるボタンで単体閉じ可） -->
+      <div class="dict-tile-inspector hidden" id="dict-tile-inspector" aria-live="polite"></div>
 
-      <div class="modal-footer">
-        <button type="button" class="modal-btn modal-btn-primary" id="btn-close-dict">閉じる</button>
+      <div class="modal-footer dict-modal-footer">
+        <button type="button" class="modal-btn modal-btn-primary" id="btn-close-dict">辞書を閉じる</button>
       </div>
     </div>
   </div>

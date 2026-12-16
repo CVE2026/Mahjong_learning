@@ -2689,18 +2689,36 @@
     // ビジュアル「麻雀辞書」モーダル描画・即時検索・牌クリック詳細
     // =========================================================================
 
+    function syncDictSelectedTiles() {
+      if (!els.dictContentRoot) return;
+      var items = els.dictContentRoot.querySelectorAll('[data-dict-code]');
+      for (var i = 0; i < items.length; i++) {
+        items[i].classList.toggle('is-selected', dictSelectedCode !== null && items[i].getAttribute('data-dict-code') === dictSelectedCode);
+      }
+    }
+
+    function hideDictTileDetail() {
+      dictSelectedCode = null;
+      syncDictSelectedTiles();
+      if (els.dictTileInspector) {
+        els.dictTileInspector.innerHTML = '';
+        els.dictTileInspector.classList.add('hidden');
+      }
+    }
+
     function showDictTileDetail(code) {
       if (!Dictionary || !els.dictTileInspector) return;
       var detail = Dictionary.getTileDetail(code);
       if (!detail) return;
-      dictSelectedCode = detail.code;
 
-      if (els.dictContentRoot) {
-        var cells = els.dictContentRoot.querySelectorAll('.dict-tile-cell');
-        for (var i = 0; i < cells.length; i++) {
-          cells[i].classList.toggle('is-selected', cells[i].getAttribute('data-dict-code') === detail.code);
-        }
+      // 現在選択中の同じ牌をもう一度クリックした場合は詳細パネルを閉じる（トグル動作）
+      if (dictSelectedCode === detail.code && !els.dictTileInspector.classList.contains('hidden')) {
+        hideDictTileDetail();
+        return;
       }
+
+      dictSelectedCode = detail.code;
+      syncDictSelectedTiles();
 
       els.dictTileInspector.innerHTML = '';
 
@@ -2747,17 +2765,33 @@
       var doraLbl = document.createElement('span');
       doraLbl.textContent = 'ドラ表示なら次のドラ：';
       doraBox.appendChild(doraLbl);
-      doraBox.appendChild(createTileElement(detail.doraNextCode, { size: 'xs' }));
+      doraBox.appendChild(createTileElement(detail.doraNextCode, { size: 'sm' }));
       var doraName = document.createElement('span');
       doraName.textContent = detail.doraNextName + '（' + detail.doraNextReading + '）';
       doraBox.appendChild(doraName);
       els.dictTileInspector.appendChild(doraBox);
+
+      var closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.id = 'btn-close-dict-inspector';
+      closeBtn.className = 'dict-inspector-close-btn';
+      closeBtn.textContent = '×';
+      closeBtn.setAttribute('aria-label', '牌の説明を閉じる');
+      closeBtn.title = '牌の説明を閉じる';
+      closeBtn.addEventListener('click', hideDictTileDetail);
+      els.dictTileInspector.appendChild(closeBtn);
+
+      els.dictTileInspector.classList.remove('hidden');
     }
 
     function createDictInlineTile(code, size) {
+      var detail = Dictionary.getTileDetail(code);
+      var normCode = detail ? detail.code : code;
       var tileEl = createTileElement(code, { size: size || 'sm' });
       tileEl.setAttribute('role', 'button');
       tileEl.setAttribute('tabindex', '0');
+      tileEl.setAttribute('data-dict-code', normCode);
+      if (dictSelectedCode === normCode) tileEl.classList.add('is-selected');
       tileEl.addEventListener('click', function () {
         showDictTileDetail(code);
       });
@@ -3208,6 +3242,7 @@
 
     function closeDictionaryModal() {
       if (!els.dictionaryModal) return;
+      hideDictTileDetail();
       els.dictionaryModal.classList.add('hidden');
     }
 
