@@ -5380,3 +5380,177 @@ body.assist-labels-on #game-screen .tile-safe-badge {
     font-size: 0.78rem;
   }
 }
+
+
+/* ==========================================================================
+   Phase 14: 役図鑑 全標準役・全役満の牌姿SVG固定サイズ＆レスポンシブ最適化
+   ========================================================================== */
+
+#yaku-modal .yaku-modal-card {
+  max-width: 900px;
+  height: min(860px, 92dvh);
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#yaku-modal .yaku-modal-header,
+#yaku-modal .yaku-filter-bar,
+#yaku-modal .modal-footer {
+  flex-shrink: 0;
+}
+
+#yaku-modal .yaku-modal-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+#yaku-modal .yaku-example-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  row-gap: 6px;
+  padding: 8px 10px;
+  background: rgba(8, 44, 29, 0.72);
+  border: 1px solid rgba(167, 243, 208, 0.14);
+  border-radius: 8px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+#yaku-modal .yaku-example-row .tile {
+  width: 26px;
+  height: 37px;
+  padding: 1px;
+  flex-shrink: 0;
+}
+
+#yaku-modal .yaku-example-row .tile svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#yaku-modal .yaku-example-sep {
+  width: 8px;
+  flex-shrink: 0;
+}
+
+#yaku-modal .yaku-example-prefix {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #bae6fd;
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+#yaku-modal .yaku-meld-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 5px;
+  margin-right: 4px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(167, 243, 208, 0.24);
+  flex-shrink: 0;
+}
+
+#yaku-modal .yaku-meld-group.is-kan-meld {
+  background: rgba(14, 165, 233, 0.12);
+  border-color: rgba(125, 211, 252, 0.42);
+}
+
+#yaku-modal .yaku-meld-label {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #bae6fd;
+  margin-right: 3px;
+  white-space: nowrap;
+}
+
+#yaku-modal .yaku-example-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.68);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  border-radius: 999px;
+  padding: 2px 9px;
+  margin-left: 4px;
+  line-height: 1.35;
+}
+
+@media (max-width: 700px) {
+  #yaku-modal .yaku-modal-card {
+    height: 94dvh;
+    max-height: 94dvh;
+  }
+
+  #yaku-modal .yaku-example-row {
+    padding: 6px 7px;
+    gap: 2px;
+    row-gap: 5px;
+  }
+
+  #yaku-modal .yaku-example-row .tile {
+    width: 21px;
+    height: 30px;
+  }
+
+  #yaku-modal .yaku-example-sep {
+    width: 5px;
+  }
+
+  #yaku-modal .yaku-meld-group {
+    padding: 2px 3px;
+    margin-right: 2px;
+  }
+
+  #yaku-modal .yaku-example-tag {
+    font-size: 0.66rem;
+    margin-left: 0;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  #yaku-modal .yaku-modal-card {
+    height: 96dvh;
+    max-height: 96dvh;
+  }
+
+  #yaku-modal .yaku-modal-header {
+    padding: 6px 12px;
+  }
+
+  #yaku-modal .yaku-modal-header .modal-round-tag,
+  #yaku-modal .yaku-modal-header .modal-subtitle {
+    display: none;
+  }
+
+  #yaku-modal .yaku-filter-bar {
+    padding: 5px 12px;
+    gap: 4px;
+  }
+
+  #yaku-modal .yaku-filter-btn {
+    padding: 3px 8px;
+    font-size: 0.7rem;
+  }
+
+  #yaku-modal .yaku-modal-body {
+    padding: 8px 12px;
+  }
+
+  #yaku-modal .yaku-example-row .tile {
+    width: 22px;
+    height: 31px;
+  }
+
+  #yaku-modal .modal-footer {
+    padding: 6px 12px;
+  }
+}

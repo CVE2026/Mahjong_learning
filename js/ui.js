@@ -413,53 +413,256 @@
   ]);
 
   /**
-   * 全標準役一覧（雀魂準拠：1飜〜6飜）
+   * 全標準役一覧（26種＋流し満貫・全件SVG牌姿例付き）
    */
   var FULL_STANDARD_YAKU = Object.freeze([
-    { name: '立直', reading: 'リーチ', hanLabel: '1飜', openType: 'menzen', openLabel: '門前限定', desc: '門前テンパイで1,000点を供託して宣言。裏ドラの権利も得る。' },
-    { name: '一発', reading: 'イッパツ', hanLabel: '1飜', openType: 'menzen', openLabel: '門前限定', desc: 'リーチ後、鳴きが入らず1巡以内にアガると加算。' },
-    { name: '門前清自摸和', reading: 'メンゼンツモ', hanLabel: '1飜', openType: 'menzen', openLabel: '門前限定', desc: '門前で自分のツモ牌によりアガる。' },
-    { name: '断么九', reading: 'タンヤオ', hanLabel: '1飜', openType: 'open', openLabel: '鳴きOK', desc: '1・9・字牌を使わず2〜8の数牌だけで揃える（喰いタンあり）。' },
-    { name: '平和', reading: 'ピンフ', hanLabel: '1飜', openType: 'menzen', openLabel: '門前限定', desc: '門前・4順子・役牌以外の雀頭・両面待ちのすべてを満たす。' },
-    { name: '一盃口', reading: 'イーペーコー', hanLabel: '1飜', openType: 'menzen', openLabel: '門前限定', desc: '門前でまったく同じ順子を2組揃える。' },
-    { name: '役牌', reading: 'ヤクハイ', hanLabel: '各1飜', openType: 'open', openLabel: '鳴きOK', desc: '白・發・中・場風・自風の刻子／槓子（連風牌は2飜）。' },
-    { name: '嶺上開花', reading: 'リンシャンカイホウ', hanLabel: '1飜', openType: 'open', openLabel: '鳴きOK', desc: 'カン後の嶺上牌ツモでアガる。' },
-    { name: '槍槓', reading: 'チャンカン', hanLabel: '1飜', openType: 'open', openLabel: '鳴きOK', desc: '他家の加槓宣言牌をロン和了する。' },
-    { name: '海底摸月', reading: 'ハイテイラオユエ', hanLabel: '1飜', openType: 'open', openLabel: '鳴きOK', desc: '山の最後の1枚（海底牌）をツモってアガる。' },
-    { name: '河底撈魚', reading: 'ホウテイラオユイ', hanLabel: '1飜', openType: 'open', openLabel: '鳴きOK', desc: '局の最後の捨て牌（河底牌）をロンしてアガる。' },
-    { name: 'ダブル立直', reading: 'ダブルリーチ', hanLabel: '2飜', openType: 'menzen', openLabel: '門前限定', desc: '鳴きが入らない第1巡目の打牌でリーチ宣言する。' },
-    { name: '三色同順', reading: 'サンショクドウジュン', hanLabel: '門前2 / 鳴き1', openType: 'kuisagari', openLabel: '食い下がり', desc: '萬子・筒子・索子で同じ数字の並びの順子を3組揃える。' },
-    { name: '一気通貫', reading: 'イッキツウカン', hanLabel: '門前2 / 鳴き1', openType: 'kuisagari', openLabel: '食い下がり', desc: '同じスートで123・456・789の3順子を揃える。' },
-    { name: '混全帯么九', reading: 'チャンタ', hanLabel: '門前2 / 鳴き1', openType: 'kuisagari', openLabel: '食い下がり', desc: 'すべての面子と雀頭に1・9・字牌を含み、順子と字牌を含む。' },
-    { name: '七対子', reading: 'チートイツ', hanLabel: '2飜（25符固定）', openType: 'menzen', openLabel: '門前限定', desc: '異なる7種の対子を揃える特殊形。' },
-    { name: '対々和', reading: 'トイトイ', hanLabel: '2飜', openType: 'open', openLabel: '鳴きOK', desc: '4面子すべてを刻子／槓子で揃える。' },
-    { name: '三暗刻', reading: 'サンアンコウ', hanLabel: '2飜', openType: 'open', openLabel: '鳴きOK', desc: '鳴かずに揃えた刻子（暗刻・暗槓）を3組作る。' },
-    { name: '混老頭', reading: 'ホンロウトウ', hanLabel: '2飜', openType: 'open', openLabel: '鳴きOK', desc: '1・9の数牌と字牌だけで揃える（対々和または七対子と複合）。' },
-    { name: '三色同刻', reading: 'サンショクドウコウ', hanLabel: '2飜', openType: 'open', openLabel: '鳴きOK', desc: '萬子・筒子・索子で同じ数字の刻子／槓子を3組揃える。' },
-    { name: '三槓子', reading: 'サンカンツ', hanLabel: '2飜', openType: 'open', openLabel: '鳴きOK', desc: 'カン（暗槓・大明槓・加槓）を3組作る。' },
-    { name: '小三元', reading: 'ショウサンゲン', hanLabel: '2飜（実質4飜〜）', openType: 'open', openLabel: '鳴きOK', desc: '白・發・中のうち2種を刻子、1種を雀頭にする。' },
-    { name: '混一色', reading: 'ホンイツ', hanLabel: '門前3 / 鳴き2', openType: 'kuisagari', openLabel: '食い下がり', desc: '1種類の数牌と字牌だけで揃える。' },
-    { name: '純全帯么九', reading: 'ジュンチャン', hanLabel: '門前3 / 鳴き2', openType: 'kuisagari', openLabel: '食い下がり', desc: '字牌なしですべての面子と雀頭に1または9を含み、順子を含む。' },
-    { name: '二盃口', reading: 'リャンペーコー', hanLabel: '3飜', openType: 'menzen', openLabel: '門前限定', desc: '門前で一盃口を2組揃える（七対子とは非複合・高得点側を採用）。' },
-    { name: '清一色', reading: 'チンイツ', hanLabel: '門前6 / 鳴き5', openType: 'kuisagari', openLabel: '食い下がり', desc: '字牌を使わず1種類の数牌だけで14枚すべてを揃える。' }
+    {
+      name: '立直', reading: 'リーチ', hanLabel: '1飜', openType: 'menzen', openLabel: '門前限定',
+      desc: '門前テンパイで1,000点を供託して宣言する基本役です。裏ドラの権利も得られます。',
+      exampleHand: '123m 456p 789s 23m 99s', exampleWin: '4m', exampleMelds: [], exampleNote: '門前でリーチ宣言後のアガリ'
+    },
+    {
+      name: '一発', reading: 'イッパツ', hanLabel: '1飜', openType: 'menzen', openLabel: '門前限定',
+      desc: 'リーチ後、鳴きが入らず1巡以内にアガると加算されます。',
+      exampleHand: '234m 456p 678s 34p 55s', exampleWin: '5p', exampleMelds: [], exampleNote: 'リーチ後1巡以内のアガリ（鳴きなし）'
+    },
+    {
+      name: '門前清自摸和', reading: 'メンゼンツモ', hanLabel: '1飜', openType: 'menzen', openLabel: '門前限定',
+      desc: '鳴かずに自分のツモ牌でアガると成立します。',
+      exampleHand: '123m 456p 789s 24m 55z', exampleWin: '3m', exampleMelds: [], exampleNote: '鳴かずに自分のツモでアガリ'
+    },
+    {
+      name: '断么九', reading: 'タンヤオ', hanLabel: '1飜', openType: 'open', openLabel: '鳴きOK',
+      desc: '1・9・字牌を使わず2〜8の数牌だけで揃えます（喰いタンあり）。',
+      exampleHand: '234m 456p 678s 33m 55p', exampleWin: '3m', exampleMelds: [], exampleNote: 'すべて2〜8の数牌のみ'
+    },
+    {
+      name: '平和', reading: 'ピンフ', hanLabel: '1飜', openType: 'menzen', openLabel: '門前限定',
+      desc: '門前・4順子・役牌以外の雀頭・両面待ちのすべてを満たすと成立します。',
+      exampleHand: '23m 456p 789s 123p 88m', exampleWin: '4m', exampleMelds: [], exampleNote: '4順子・非役牌雀頭・両面待ち'
+    },
+    {
+      name: '一盃口', reading: 'イーペーコー', hanLabel: '1飜', openType: 'menzen', openLabel: '門前限定',
+      desc: '門前で同じ種類・数字の順子を2組揃えます。',
+      exampleHand: '234m 23m 567p 789s 99p', exampleWin: '4m', exampleMelds: [], exampleNote: '二三四萬が同じ2組'
+    },
+    {
+      name: '役牌', reading: 'ヤクハイ', hanLabel: '各1飜', openType: 'open', openLabel: '鳴きOK',
+      desc: '白・發・中・場風・自風の刻子または槓子で成立します（連風牌は2飜）。',
+      exampleHand: '234m 567p 789s 2s', exampleWin: '2s',
+      exampleMelds: [{ type: 'pon', tiles: ['5z', '5z', '5z'] }],
+      exampleNote: '白をポンして3枚揃え'
+    },
+    {
+      name: '嶺上開花', reading: 'リンシャンカイホウ', hanLabel: '1飜', openType: 'open', openLabel: '鳴きOK',
+      desc: 'カンした直後に補充する嶺上牌のツモでアガると成立します。',
+      exampleHand: '234m 567p 78s 99p', exampleWin: '6s',
+      exampleMelds: [{ type: 'daiminkan', label: 'カン', tiles: ['5z', '5z', '5z', '5z'] }],
+      exampleNote: 'カン直後の補充牌でツモ'
+    },
+    {
+      name: '槍槓', reading: 'チャンカン', hanLabel: '1飜', openType: 'open', openLabel: '鳴きOK',
+      desc: '他家が加槓を宣言した牌をロン和了すると成立します。',
+      exampleHand: '123m 456p 789s 56m 22p', exampleWin: '4m', exampleMelds: [], exampleNote: '他家が加槓した四萬をロン'
+    },
+    {
+      name: '海底摸月', reading: 'ハイテイラオユエ', hanLabel: '1飜', openType: 'open', openLabel: '鳴きOK',
+      desc: '山の最後の1枚（海底牌）をツモってアガると成立します。',
+      exampleHand: '123m 456p 789s 67p 88s', exampleWin: '5p', exampleMelds: [], exampleNote: '山最後のツモでアガリ'
+    },
+    {
+      name: '河底撈魚', reading: 'ホウテイラオユイ', hanLabel: '1飜', openType: 'open', openLabel: '鳴きOK',
+      desc: '局の最後の捨て牌（河底牌）をロンしてアガると成立します。',
+      exampleHand: '234m 456p 678s 23s 77m', exampleWin: '4s', exampleMelds: [], exampleNote: '局最後の捨て牌をロン'
+    },
+    {
+      name: 'ダブル立直', reading: 'ダブルリーチ', hanLabel: '2飜', openType: 'menzen', openLabel: '門前限定',
+      desc: '鳴きが入らない第1巡目の打牌でリーチ宣言すると成立します。',
+      exampleHand: '123m 456p 789s 34s 66m', exampleWin: '5s', exampleMelds: [], exampleNote: '鳴きなし第1巡目のリーチ宣言'
+    },
+    {
+      name: '三色同順', reading: 'サンショクドウジュン', hanLabel: '門前2 / 鳴き1', openType: 'kuisagari', openLabel: '食い下がり',
+      desc: '萬子・筒子・索子で同じ数字の並びの順子を3組揃えます。',
+      exampleHand: '234m 234p 23s 789s 66p', exampleWin: '4s', exampleMelds: [], exampleNote: '萬・筒・索すべて二三四'
+    },
+    {
+      name: '一気通貫', reading: 'イッキツウカン', hanLabel: '門前2 / 鳴き1', openType: 'kuisagari', openLabel: '食い下がり',
+      desc: '同じ種類で123・456・789の3順子を揃えます。',
+      exampleHand: '123p 456p 78p 345m 88s', exampleWin: '9p', exampleMelds: [], exampleNote: '筒子で123・456・789'
+    },
+    {
+      name: '混全帯么九', reading: 'チャンタ', hanLabel: '門前2 / 鳴き1', openType: 'kuisagari', openLabel: '食い下がり',
+      desc: 'すべての面子と雀頭に1・9・字牌を含み、順子と字牌を含みます。',
+      exampleHand: '123m 789p 78s 111z 55z', exampleWin: '9s', exampleMelds: [], exampleNote: '全組に1・9・字牌（順子あり）'
+    },
+    {
+      name: '七対子', reading: 'チートイツ', hanLabel: '2飜（25符固定）', openType: 'menzen', openLabel: '門前限定',
+      desc: '異なる7種類の対子（2枚ペア）を揃える特殊形です。',
+      exampleHand: '11m 44m 22p 66p 33s 88s 7z', exampleWin: '7z', exampleMelds: [], exampleNote: '異なる7種類の2枚ペア'
+    },
+    {
+      name: '対々和', reading: 'トイトイ', hanLabel: '2飜', openType: 'open', openLabel: '鳴きOK',
+      desc: '4面子すべてを刻子または槓子で揃えます。',
+      exampleHand: '222m 88p 55s', exampleWin: '8p',
+      exampleMelds: [
+        { type: 'pon', tiles: ['1m', '1m', '1m'] },
+        { type: 'pon', tiles: ['6z', '6z', '6z'] }
+      ],
+      exampleNote: '4面子すべて同じ牌3枚組'
+    },
+    {
+      name: '三暗刻', reading: 'サンアンコウ', hanLabel: '2飜', openType: 'open', openLabel: '鳴きOK',
+      desc: '鳴かずに揃えた刻子（暗刻・暗槓）を3組作ります。',
+      exampleHand: '222m 555p 888s 34m 99p', exampleWin: '5m', exampleMelds: [], exampleNote: '鳴かずに揃えた刻子が3組'
+    },
+    {
+      name: '混老頭', reading: 'ホンロウトウ', hanLabel: '2飜', openType: 'open', openLabel: '鳴きOK',
+      desc: '1・9の数牌と字牌だけで揃えます（対々和または七対子と複合）。',
+      exampleHand: '111m 999p 11s 55z', exampleWin: '1s',
+      exampleMelds: [{ type: 'pon', tiles: ['1z', '1z', '1z'] }],
+      exampleNote: '1・9と字牌のみ（対々和と複合）'
+    },
+    {
+      name: '三色同刻', reading: 'サンショクドウコウ', hanLabel: '2飜', openType: 'open', openLabel: '鳴きOK',
+      desc: '萬子・筒子・索子で同じ数字の刻子または槓子を3組揃えます。',
+      exampleHand: '555m 555p 55s 234m 99p', exampleWin: '5s', exampleMelds: [], exampleNote: '萬・筒・索すべて五の刻子'
+    },
+    {
+      name: '三槓子', reading: 'サンカンツ', hanLabel: '2飜', openType: 'open', openLabel: '鳴きOK',
+      desc: 'カン（暗槓・大明槓・加槓）を3組作ると成立します。',
+      exampleHand: '45p 88s', exampleWin: '6p',
+      exampleMelds: [
+        { type: 'ankan', label: '暗槓', tiles: ['2m', '2m', '2m', '2m'] },
+        { type: 'daiminkan', label: 'カン', tiles: ['5z', '5z', '5z', '5z'] },
+        { type: 'daiminkan', label: 'カン', tiles: ['9p', '9p', '9p', '9p'] }
+      ],
+      exampleNote: 'カン（4枚組）が3組'
+    },
+    {
+      name: '小三元', reading: 'ショウサンゲン', hanLabel: '2飜（実質4飜〜）', openType: 'open', openLabel: '鳴きOK',
+      desc: '白・發・中のうち2種を刻子、1種を雀頭にします。',
+      exampleHand: '234m 67p 555z 77z', exampleWin: '8p',
+      exampleMelds: [{ type: 'pon', tiles: ['6z', '6z', '6z'] }],
+      exampleNote: '白・發が刻子、中が雀頭'
+    },
+    {
+      name: '混一色', reading: 'ホンイツ', hanLabel: '門前3 / 鳴き2', openType: 'kuisagari', openLabel: '食い下がり',
+      desc: '1種類の数牌と字牌だけで揃えます。',
+      exampleHand: '123m 456m 789m 555z 1z', exampleWin: '1z', exampleMelds: [], exampleNote: '萬子と字牌のみ'
+    },
+    {
+      name: '純全帯么九', reading: 'ジュンチャン', hanLabel: '門前3 / 鳴き2', openType: 'kuisagari', openLabel: '食い下がり',
+      desc: '字牌なしですべての面子と雀頭に1または9を含み、順子を含みます。',
+      exampleHand: '123m 789m 123p 78s 99p', exampleWin: '9s', exampleMelds: [], exampleNote: '字牌なし・全組に1か9'
+    },
+    {
+      name: '二盃口', reading: 'リャンペーコー', hanLabel: '3飜', openType: 'menzen', openLabel: '門前限定',
+      desc: '門前で一盃口を2組揃えます（七対子とは複合せず高得点側を採用）。',
+      exampleHand: '234m 234m 567p 56p 88s', exampleWin: '7p', exampleMelds: [], exampleNote: '同じ順子のペアが2組'
+    },
+    {
+      name: '清一色', reading: 'チンイツ', hanLabel: '門前6 / 鳴き5', openType: 'kuisagari', openLabel: '食い下がり',
+      desc: '字牌を使わず1種類の数牌だけで14枚すべてを揃えます。',
+      exampleHand: '123p 345p 567p 78p 22p', exampleWin: '9p', exampleMelds: [], exampleNote: '筒子だけで14枚'
+    },
+    {
+      name: '流し満貫', reading: 'ナガシマンガン', hanLabel: '満貫（特殊）', openType: 'open', openLabel: '流局時成立',
+      desc: '自分の捨て牌すべてが1・9・字牌で、一度も鳴かれず荒牌流局すると成立します。',
+      exampleDiscards: '1m 9m 1p 9p 1s 9s 1z 2z 3z 4z 5z 6z 7z',
+      exampleNote: 'すべて1・9・字牌の捨て牌・鳴かれず流局'
+    }
   ]);
 
   /**
-   * 役満一覧（全12種・ダブル役満対応）
+   * 役満一覧（全12種・ダブル役満対応・全件SVG牌姿例付き）
    */
   var YAKUMAN_CATALOG = Object.freeze([
-    { name: '国士無双（十三面待ち）', reading: 'コクシムソウ', hanLabel: '役満 / ダブル役満', openType: 'menzen', openLabel: '門前限定', desc: '1・9・字牌の全13種を1枚ずつ＋どれか1枚を対子。13面待ちはダブル役満。' },
-    { name: '四暗刻（単騎）', reading: 'スーアンコウ', hanLabel: '役満 / ダブル役満', openType: 'menzen', openLabel: '門前限定', desc: '暗刻・暗槓を4組揃える。単騎待ち（ロン可）はダブル役満。' },
-    { name: '大三元', reading: 'ダイサンゲン', hanLabel: '役満', openType: 'open', openLabel: '鳴きOK', desc: '白・發・中の3種すべてを刻子／槓子で揃える。' },
-    { name: '字一色', reading: 'ツーイーソー', hanLabel: '役満', openType: 'open', openLabel: '鳴きOK', desc: '14枚すべてを字牌（東南西北白發中）だけで揃える。' },
-    { name: '小四喜', reading: 'ショウスーシー', hanLabel: '役満', openType: 'open', openLabel: '鳴きOK', desc: '東南西北のうち3種を刻子／槓子、1種を雀頭にする。' },
-    { name: '大四喜', reading: 'ダイスーシー', hanLabel: 'ダブル役満', openType: 'open', openLabel: '鳴きOK', desc: '東南西北の4種すべてを刻子／槓子で揃える。' },
-    { name: '緑一色', reading: 'リューイーソー', hanLabel: '役満', openType: 'open', openLabel: '鳴きOK', desc: '二索・三索・四索・六索・八索・發の緑色の牌だけで揃える。' },
-    { name: '清老頭', reading: 'チンロウトウ', hanLabel: '役満', openType: 'open', openLabel: '鳴きOK', desc: '字牌を使わず1・9の数牌だけで揃える。' },
-    { name: '九蓮宝燈（純正）', reading: 'チューレンポウトウ', hanLabel: '役満 / ダブル役満', openType: 'menzen', openLabel: '門前限定', desc: '門前1スートで1112345678999＋任意1枚。9面待ちは純正でダブル役満。' },
-    { name: '四槓子', reading: 'スーカンツ', hanLabel: '役満', openType: 'open', openLabel: '鳴きOK', desc: 'カンを4組揃えてアガる。' },
-    { name: '天和', reading: 'テンホウ', hanLabel: '役満', openType: 'menzen', openLabel: '親・第1ツモ', desc: '親が配牌の14枚でそのままツモ和了する。' },
-    { name: '地和', reading: 'チーホウ', hanLabel: '役満', openType: 'menzen', openLabel: '子・第1ツモ', desc: '子が鳴きの入らない第1ツモでそのままツモ和了する。' }
+    {
+      name: '国士無双（十三面待ち）', reading: 'コクシムソウ', hanLabel: '役満 / ダブル役満', openType: 'menzen', openLabel: '門前限定',
+      desc: '1・9・字牌の全13種を1枚ずつと、そのうち1枚を対子にします。13面待ちはダブル役満です。',
+      exampleHand: '1m 9m 1p 9p 1s 9s 1z 2z 3z 4z 5z 6z 7z', exampleWin: '1m', exampleMelds: [],
+      exampleNote: '1・9・字牌13種すべて＋どれか1枚'
+    },
+    {
+      name: '四暗刻（単騎）', reading: 'スーアンコウ', hanLabel: '役満 / ダブル役満', openType: 'menzen', openLabel: '門前限定',
+      desc: '暗刻・暗槓を4組揃えます。単騎待ち（ロン可）はダブル役満です。',
+      exampleHand: '222m 555p 888s 111z 7z', exampleWin: '7z', exampleMelds: [],
+      exampleNote: '暗刻4組（単騎待ちはダブル役満）'
+    },
+    {
+      name: '大三元', reading: 'ダイサンゲン', hanLabel: '役満', openType: 'open', openLabel: '鳴きOK',
+      desc: '白・發・中の3種すべてを刻子または槓子で揃えます。',
+      exampleHand: '234m 555z 666z 8p', exampleWin: '8p',
+      exampleMelds: [{ type: 'pon', tiles: ['7z', '7z', '7z'] }],
+      exampleNote: '白・發・中の3種すべて刻子'
+    },
+    {
+      name: '字一色', reading: 'ツーイーソー', hanLabel: '役満', openType: 'open', openLabel: '鳴きOK',
+      desc: '14枚すべてを字牌（東南西北白發中）だけで揃えます。',
+      exampleHand: '111z 222z 555z 7z', exampleWin: '7z',
+      exampleMelds: [{ type: 'pon', tiles: ['6z', '6z', '6z'] }],
+      exampleNote: '14枚すべて字牌のみ'
+    },
+    {
+      name: '小四喜', reading: 'ショウスーシー', hanLabel: '役満', openType: 'open', openLabel: '鳴きOK',
+      desc: '東南西北のうち3種を刻子または槓子、1種を雀頭にします。',
+      exampleHand: '23m 111z 222z 44z', exampleWin: '4m',
+      exampleMelds: [{ type: 'pon', tiles: ['3z', '3z', '3z'] }],
+      exampleNote: '風牌3種が刻子、1種が雀頭'
+    },
+    {
+      name: '大四喜', reading: 'ダイスーシー', hanLabel: 'ダブル役満', openType: 'open', openLabel: '鳴きOK',
+      desc: '東南西北の4種すべてを刻子または槓子で揃えます。',
+      exampleHand: '111z 222z 8p', exampleWin: '8p',
+      exampleMelds: [
+        { type: 'pon', tiles: ['3z', '3z', '3z'] },
+        { type: 'pon', tiles: ['4z', '4z', '4z'] }
+      ],
+      exampleNote: '東南西北4種すべて刻子'
+    },
+    {
+      name: '緑一色', reading: 'リューイーソー', hanLabel: '役満', openType: 'open', openLabel: '鳴きOK',
+      desc: '二索・三索・四索・六索・八索・發の緑色の牌だけで揃えます。',
+      exampleHand: '234s 234s 666s 88s 66z', exampleWin: '6z', exampleMelds: [],
+      exampleNote: '2・3・4・6・8索と發のみ'
+    },
+    {
+      name: '清老頭', reading: 'チンロウトウ', hanLabel: '役満', openType: 'open', openLabel: '鳴きOK',
+      desc: '字牌を使わず1・9の数牌だけで揃えます。',
+      exampleHand: '111m 999p 11s 99s', exampleWin: '1s',
+      exampleMelds: [{ type: 'pon', tiles: ['9m', '9m', '9m'] }],
+      exampleNote: '1・9の数牌のみで14枚'
+    },
+    {
+      name: '九蓮宝燈（純正）', reading: 'チューレンポウトウ', hanLabel: '役満 / ダブル役満', openType: 'menzen', openLabel: '門前限定',
+      desc: '門前で1種類の数牌を「1112345678999＋同色1枚」で揃えます。9面待ちはダブル役満です。',
+      exampleHand: '111m 2345678m 999m', exampleWin: '5m', exampleMelds: [],
+      exampleNote: '1112345678999＋任意1枚（9面待ちは純正）'
+    },
+    {
+      name: '四槓子', reading: 'スーカンツ', hanLabel: '役満', openType: 'open', openLabel: '鳴きOK',
+      desc: 'カン（4枚組）を4組揃えてアガります。',
+      exampleHand: '5z', exampleWin: '5z',
+      exampleMelds: [
+        { type: 'ankan', label: '暗槓', tiles: ['1m', '1m', '1m', '1m'] },
+        { type: 'daiminkan', label: 'カン', tiles: ['9p', '9p', '9p', '9p'] },
+        { type: 'daiminkan', label: 'カン', tiles: ['3s', '3s', '3s', '3s'] },
+        { type: 'daiminkan', label: 'カン', tiles: ['7z', '7z', '7z', '7z'] }
+      ],
+      exampleNote: 'カン（4枚組）が4組'
+    },
+    {
+      name: '天和', reading: 'テンホウ', hanLabel: '役満', openType: 'menzen', openLabel: '親・第1ツモ',
+      desc: '親が配牌の14枚でそのままツモ和了すると成立します。',
+      exampleHand: '123m 456p 789s 234s 5z', exampleWin: '5z', exampleMelds: [],
+      exampleNote: '親の配牌14枚でそのままツモ和了'
+    },
+    {
+      name: '地和', reading: 'チーホウ', hanLabel: '役満', openType: 'menzen', openLabel: '子・第1ツモ',
+      desc: '子が鳴きの入らない第1ツモでそのままツモ和了すると成立します。',
+      exampleHand: '234m 345p 678s 567m 8p', exampleWin: '8p', exampleMelds: [],
+      exampleNote: '子が鳴きなし第1ツモで和了'
+    }
   ]);
 
   /**
@@ -2594,7 +2797,6 @@
       }
 
       var list;
-      var showExamples = false;
       var isYakumanTab = false;
       if (yakuFilter === 'all_standard') {
         list = FULL_STANDARD_YAKU;
@@ -2602,7 +2804,6 @@
         list = YAKUMAN_CATALOG;
         isYakumanTab = true;
       } else {
-        showExamples = true;
         list = YAKU_CATALOG.filter(function (y) {
           if (yakuFilter === 'menzen') return y.openType === 'menzen';
           if (yakuFilter === 'open') return y.openType !== 'menzen';
@@ -2633,40 +2834,60 @@
         desc.textContent = y.desc;
         card.appendChild(desc);
 
-        if (showExamples && y.exampleHand) {
+        if (y.exampleHand || y.exampleDiscards) {
           var exRow = document.createElement('div');
           exRow.className = 'yaku-example-row';
 
-          var handCodes = Tiles.parseCodes(y.exampleHand);
-          for (var h = 0; h < handCodes.length; h++) {
-            exRow.appendChild(createTileElement(handCodes[h], { size: 'sm' }));
-          }
+          if (y.exampleDiscards) {
+            var discPrefix = document.createElement('span');
+            discPrefix.className = 'yaku-example-prefix';
+            discPrefix.textContent = '捨て牌例：';
+            exRow.appendChild(discPrefix);
 
-          if (y.exampleWin) {
-            var sep1 = document.createElement('span');
-            sep1.className = 'yaku-example-sep';
-            exRow.appendChild(sep1);
-            exRow.appendChild(createTileElement(y.exampleWin, { size: 'sm', riichiValid: true }));
-          }
+            var discCodes = Tiles.parseCodes(y.exampleDiscards);
+            for (var d = 0; d < discCodes.length; d++) {
+              exRow.appendChild(createTileElement(discCodes[d], { size: 'sm' }));
+            }
+          } else {
+            var handCodes = Tiles.parseCodes(y.exampleHand);
+            for (var h = 0; h < handCodes.length; h++) {
+              exRow.appendChild(createTileElement(handCodes[h], { size: 'sm' }));
+            }
 
-          if (y.exampleMelds && y.exampleMelds.length > 0) {
-            var sep2 = document.createElement('span');
-            sep2.className = 'yaku-example-sep';
-            exRow.appendChild(sep2);
-            for (var m = 0; m < y.exampleMelds.length; m++) {
-              var mg = document.createElement('div');
-              mg.className = 'meld-group';
-              for (var mt = 0; mt < y.exampleMelds[m].tiles.length; mt++) {
-                mg.appendChild(createTileElement(y.exampleMelds[m].tiles[mt], { size: 'sm' }));
+            if (y.exampleWin) {
+              var sep1 = document.createElement('span');
+              sep1.className = 'yaku-example-sep';
+              exRow.appendChild(sep1);
+              exRow.appendChild(createTileElement(y.exampleWin, { size: 'sm', riichiValid: true }));
+            }
+
+            if (y.exampleMelds && y.exampleMelds.length > 0) {
+              var sep2 = document.createElement('span');
+              sep2.className = 'yaku-example-sep';
+              exRow.appendChild(sep2);
+              for (var m = 0; m < y.exampleMelds.length; m++) {
+                var meldSpec = y.exampleMelds[m];
+                var isKanMeld = meldSpec.type === 'ankan' || meldSpec.type === 'daiminkan' || meldSpec.type === 'kakan' || meldSpec.tiles.length === 4;
+                var mg = document.createElement('div');
+                mg.className = 'meld-group yaku-meld-group' + (isKanMeld ? ' is-kan-meld' : '');
+                if (meldSpec.label) {
+                  var mLbl = document.createElement('span');
+                  mLbl.className = 'yaku-meld-label';
+                  mLbl.textContent = meldSpec.label;
+                  mg.appendChild(mLbl);
+                }
+                for (var mt = 0; mt < meldSpec.tiles.length; mt++) {
+                  mg.appendChild(createTileElement(meldSpec.tiles[mt], { size: 'sm' }));
+                }
+                exRow.appendChild(mg);
               }
-              exRow.appendChild(mg);
             }
           }
 
           if (y.exampleNote) {
             var noteTag = document.createElement('span');
             noteTag.className = 'yaku-example-tag';
-            noteTag.textContent = '（' + y.exampleNote + '）';
+            noteTag.textContent = y.exampleNote;
             exRow.appendChild(noteTag);
           }
 
@@ -4274,6 +4495,8 @@
 
   Mahjong.UI = Object.freeze({
     YAKU_CATALOG: YAKU_CATALOG,
+    FULL_STANDARD_YAKU: FULL_STANDARD_YAKU,
+    YAKUMAN_CATALOG: YAKUMAN_CATALOG,
     getShortAssistLabel: getShortAssistLabel,
     getTileSvg: getTileSvg,
     createTileElement: createTileElement,
